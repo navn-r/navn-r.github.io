@@ -1,0 +1,23 @@
+.home {
+  box-sizing: border-box;
+  min-height: 100%;
+  padding: 1em;
+  background: white;
+  color: black;
+  font-family: 'Times New Roman', Times, serif;
+  font-weight: bold;
+}
+
+.home p {
+  max-width: 44ch;
+}
+
+.home a {
+  color: #000052;
+}
+
+.home nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5em 1em;
+}
