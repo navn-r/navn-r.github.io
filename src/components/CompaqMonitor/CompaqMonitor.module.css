@@ -1,0 +1,120 @@
+.monitor {
+  position: relative;
+  isolation: isolate;
+}
+
+.monitor > svg {
+  display: block;
+  width: 100%;
+}
+
+.surface,
+.raster,
+.glass::after,
+.raster::after {
+  position: absolute;
+  inset: 0;
+}
+
+.glass {
+  position: absolute;
+  overflow: hidden;
+  isolation: isolate;
+  background-color: #181e23;
+}
+
+.glass:empty {
+  background-color: transparent;
+  mix-blend-mode: screen;
+}
+
+.glass::after,
+.raster::after {
+  content: '';
+}
+
+.glass::after {
+  background: url('./reading-room.webp') center / cover no-repeat;
+  mask-image: radial-gradient(ellipse closest-side, transparent 45%, black 100%);
+  mix-blend-mode: screen;
+  opacity: 0.075;
+}
+
+.raster {
+  margin: auto;
+  color: white;
+  border-radius: 0.48% / 0.64%;
+}
+
+.content {
+  height: 100%;
+  border-radius: inherit;
+  overflow: hidden;
+}
+
+.raster::after {
+  --bar: 1px;
+  border-radius: inherit;
+  background: repeating-linear-gradient(
+    to right,
+    #ffaaaa 0 var(--bar),
+    #aaffaa var(--bar) calc(2 * var(--bar)),
+    #aaaaff calc(2 * var(--bar)) calc(3 * var(--bar))
+  );
+  mix-blend-mode: multiply;
+  opacity: 0.12;
+}
+
+@media (min-resolution: 2dppx) {
+  .raster::after {
+    --bar: 0.5px;
+  }
+}
+
+@media (min-resolution: 3dppx) {
+  .raster::after {
+    --bar: calc(1px / 3);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .lampDimmer {
+    position: absolute;
+    border-radius: 50%;
+    background: #11151b;
+    contain: strict;
+    will-change: opacity;
+    opacity: 0;
+    animation: flicker 7.4s linear infinite;
+  }
+}
+
+@keyframes flicker {
+  0%,
+  9%,
+  11%,
+  34%,
+  37%,
+  39%,
+  68%,
+  70%,
+  92%,
+  95%,
+  100% {
+    opacity: 0;
+  }
+
+  9.5%,
+  37.4%,
+  92.6% {
+    opacity: 0.04;
+  }
+
+  34.6% {
+    opacity: 0.1;
+  }
+
+  68.4% {
+    opacity: 0.07;
+  }
+}

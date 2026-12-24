@@ -17,7 +17,7 @@ const loaded = `
      oMMMd:                     /MMMMMMMmmMMMMm-   Editor: vscode
     yMMMo                        +MMMMMMMMMMMMMN\`  Font: Fira Code Retina
    yMMM/             -hds  +yo\`   NMMMMMMMMMMMMM/  CPU: AMD Ryzen 9 3900X (24) @ 3.800GHz
-  +MMM+       .+.    -mNy \`NMM:   NMMMMMMMMMMMMM+  GPU: NVIDIA GeForce RTX 3080
+  +MMM+       .+.    -mNy \`NMM:   NMMMMMMMMMMMMM+  GPU: AMD Radeon RX 9070 XT 16GB
  \`NMMd       +MMd           .\`    NMMMMMMMMMMMMM.  Memory: 22147MiB / 32098MiB
  +MMM:      /MMMM:                :sdMMMMMMMMMMy
  dMm+       mMMMMm\`                  \`MMMMMMMMd\`   Made with ♥

@@ -45,9 +45,3 @@ bun run preview  # serves /dist @ http://localhost:4173
 
 Run `bun run format` after editing or generating files.
 `bun run format:check` verifies the repository without rewriting it and runs in CI.
-
-## Shader development
-
-[Shaders.com](https://shaders.com) effects are available through `shaders/react`.
-The [$shaders](.agents/skills/shaders/SKILL.md) skill covers finding components,
-composition, fonts, and images.
