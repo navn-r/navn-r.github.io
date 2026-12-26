@@ -1,12 +1,14 @@
 .home {
-  box-sizing: border-box;
-  min-height: 100%;
   padding: 1em;
-  background: white;
-  color: black;
   font-family: 'Times New Roman', Times, serif;
 }
 
+.home h1 {
+  margin: 1em 0;
+  font: inherit;
+}
+
+.home h1,
 .home p {
   max-width: 44ch;
 }
@@ -15,8 +17,13 @@
   color: #000052;
 }
 
-.home nav {
+.home nav,
+.secondary {
   display: flex;
   flex-wrap: wrap;
   gap: 0.5em 1em;
+}
+
+.secondary {
+  margin-top: 0.5em;
 }

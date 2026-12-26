@@ -1,5 +1,5 @@
 html {
-  background: #000;
+  background: #0c0d10 url('./grain.svg?inline');
 }
 
 body {
@@ -8,10 +8,10 @@ body {
 
 main {
   display: grid;
-  align-items: center;
-  width: min(92%, 85vh);
+  grid-template-columns: min(92%, 85vh);
+  place-content: center;
   min-height: 100vh;
-  margin: 0 auto;
+  overflow: hidden;
   pointer-events: none;
   user-select: none;
 }

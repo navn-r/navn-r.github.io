@@ -1,10 +1,10 @@
-import { createRoot } from 'react-dom/client'
+import './global.css'
 import { CompaqMonitor } from './components/CompaqMonitor/CompaqMonitor'
 import { WindowsXP } from './components/WindowsXP/WindowsXP'
 import { Home } from './components/Home/Home'
-import './console'
+import { structuredData } from './profile'
 
-function App() {
+export function App() {
   return (
     <main>
       <CompaqMonitor worn>
@@ -12,8 +12,7 @@ function App() {
           <Home />
         </WindowsXP>
       </CompaqMonitor>
+      <script type='application/ld+json'>{JSON.stringify(structuredData)}</script>
     </main>
   )
 }
-
-createRoot(document.getElementById('root')!).render(<App />)
