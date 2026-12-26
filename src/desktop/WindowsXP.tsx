@@ -44,7 +44,9 @@ export function WindowsXP({ pageName, children }: { pageName: string; children: 
             y='590'
             textAnchor='middle'
             fill='white'
-          />
+          >
+            10:16 PM
+          </text>
         </svg>
       </div>
       <div className={styles.page}>{children}</div>

@@ -7,6 +7,33 @@
     <title>Navinn Ravindaran</title>
     <meta name="description" content="Software Engineer · NYC · University of Toronto" />
     <link rel="canonical" href="https://navn.me/" />
+    <script>
+      if (matchMedia('(prefers-reduced-motion: no-preference)').matches) {
+        const root = document.documentElement
+        const controller = new AbortController()
+        const { signal } = controller
+        const finish = () => {
+          delete root.dataset.power
+          clearTimeout(timeout)
+          controller.abort()
+        }
+
+        root.dataset.power = 'cold'
+        let timeout = setTimeout(finish, 2000)
+        for (const event of ['keydown', 'pointerdown', 'wheel', 'focusin']) {
+          window.addEventListener(event, finish, { passive: true, signal })
+        }
+        window.addEventListener(
+          'load',
+          () => {
+            clearTimeout(timeout)
+            root.dataset.power = 'starting'
+            timeout = setTimeout(finish, 2000)
+          },
+          { signal },
+        )
+      }
+    </script>
   </head>
   <body></body>
 </html>

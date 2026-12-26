@@ -84,7 +84,19 @@ export function CompaqMonitor({ children }: { children: ReactNode }) {
           <pattern id={`${id}-coating`} width='128' height='128' patternUnits='userSpaceOnUse'>
             <rect width='128' height='128' filter={paint('frost')} />
           </pattern>
+          <filter id={`${id}-diffusion`} colorInterpolationFilters='sRGB'>
+            <feGaussianBlur stdDeviation='11' />
+          </filter>
         </defs>
+        <rect
+          {...glass}
+          className={styles.spill}
+          fill='none'
+          stroke='#badbff'
+          strokeOpacity='.28'
+          strokeWidth='12'
+          filter={paint('diffusion')}
+        />
         <rect {...glass} fill={paint('edge')} opacity='.23' />
         <rect {...glass} fill={paint('coating')} opacity='.065' />
       </svg>

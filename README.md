@@ -36,8 +36,10 @@ bun run preview
 
 The build script checks the TypeScript files. React renders the page to `dist/index.html`
 at build time. Vite writes the stylesheet and images to `dist/assets` with content hashes in their filenames.
-The browser runs one inline script from `src/browser/production.ts` for the console greeting and the local clock.
-The page works with JavaScript disabled, but the clock stays blank.
+The script in `index.html` starts the CRT animation when the page loads. User input ends the animation.
+The browser skips the animation when you request reduced motion or disable JavaScript.
+The script in `src/browser/production.ts` prints the console greeting and sets the local clock.
+The clock shows 10:16 PM when you disable JavaScript.
 
 GitHub Actions builds and deploys the site to GitHub Pages after a push to `main`.
 

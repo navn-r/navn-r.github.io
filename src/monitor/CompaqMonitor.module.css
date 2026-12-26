@@ -3,14 +3,20 @@
   isolation: isolate;
 }
 
-.monitor::before {
+.monitor::before,
+.monitor::after {
   content: '';
   position: absolute;
   z-index: -1;
   inset: -40% -50% -20%;
-  background:
-    radial-gradient(ellipse 21% 3% at 50% 86%, #000c 35%, transparent),
-    radial-gradient(ellipse closest-side, #c3dfff30 25%, #8ebdff0e 62%, transparent);
+}
+
+.monitor::before {
+  background: radial-gradient(ellipse closest-side, #c3dfff30 25%, #8ebdff0e 62%, transparent);
+}
+
+.monitor::after {
+  background: radial-gradient(ellipse 21% 3% at 50% 86%, #000c 35%, transparent);
 }
 
 .case > svg,
@@ -32,7 +38,7 @@
   position: absolute;
   overflow: hidden;
   isolation: isolate;
-  background-color: #181e23;
+  background-color: #0a0d11;
 }
 
 .glass::before,
@@ -52,10 +58,8 @@
 }
 
 .glass::after {
-  background: url('./reading-room.webp') center / cover no-repeat;
-  mask-image: radial-gradient(ellipse closest-side, transparent 45%, black 100%);
-  mix-blend-mode: screen;
-  opacity: 0.075;
+  z-index: -1;
+  background: linear-gradient(#131c28, #1a2025 28% 81%, #121b26);
 }
 
 .raster {
@@ -99,6 +103,43 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
+  html[data-power='starting'] {
+    --power-state: running;
+  }
+
+  html[data-power] .monitor {
+    --warmup: 1.45s linear var(--power-state, paused);
+
+    &::before,
+    .spill,
+    .glass::after {
+      animation: emission var(--warmup);
+    }
+
+    .raster {
+      animation:
+        emission var(--warmup),
+        cutoff var(--warmup);
+    }
+
+    .raster::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      border-radius: inherit;
+      background: #ffe5ac;
+      mix-blend-mode: multiply;
+      opacity: 0;
+      animation: whiteBalance var(--warmup);
+    }
+
+    .lampDimmer {
+      background: radial-gradient(ellipse at 36% 28%, #89907b, #3a4327 35%, #151916 88%);
+      animation: powerLight var(--warmup);
+    }
+  }
+
   .lampDimmer {
     position: absolute;
     border-radius: 50%;
@@ -107,6 +148,61 @@
     will-change: opacity;
     opacity: 0;
     animation: flicker 7.4s linear infinite;
+  }
+}
+
+@keyframes powerLight {
+  0%,
+  6% {
+    opacity: 1;
+  }
+
+  9% {
+    opacity: 0;
+  }
+}
+
+@keyframes emission {
+  0%,
+  13% {
+    opacity: 0;
+    animation-timing-function: cubic-bezier(0.47, 0, 0.68, 0.31);
+  }
+
+  50% {
+    opacity: 0.52;
+    animation-timing-function: cubic-bezier(0.28, 0.89, 0.47, 1);
+  }
+}
+
+@keyframes cutoff {
+  0%,
+  19% {
+    filter: brightness(0.64) contrast(3.5);
+  }
+
+  38% {
+    filter: brightness(0.79) contrast(1.7);
+  }
+
+  60% {
+    filter: brightness(0.94) contrast(1.14);
+  }
+
+  82% {
+    filter: none;
+  }
+}
+
+@keyframes whiteBalance {
+  0%,
+  30% {
+    opacity: 1;
+    animation-timing-function: ease-in-out;
+  }
+
+  68% {
+    opacity: 0;
   }
 }
 
