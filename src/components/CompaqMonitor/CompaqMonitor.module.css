@@ -3,7 +3,18 @@
   isolation: isolate;
 }
 
-.monitor > svg {
+.monitor[data-powered='true']::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: -40% -50% -20%;
+  background:
+    radial-gradient(ellipse 21% 3% at 50% 86%, #000c 35%, transparent),
+    radial-gradient(ellipse closest-side, #c3dfff30 25%, #8ebdff0e 62%, transparent);
+}
+
+.case > svg,
+.surface {
   display: block;
   width: 100%;
 }

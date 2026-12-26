@@ -1,8 +1,8 @@
 const now = new Date()
-const uptime = now.getTime() - new Date('2001-10-16').getTime(),
-  years = Math.floor(uptime / 31557600000),
-  months = Math.floor(uptime / 2629800000 - years * 12),
-  days = Math.floor(uptime / 86400000 - years * 365.25 - months * 30.4167)
+const uptime = now.getTime() - Date.parse('2001-10-16')
+const years = Math.floor(uptime / 31_557_600_000)
+const months = Math.floor(uptime / 2_629_800_000 - years * 12)
+const days = Math.floor(uptime / 86_400_000 - years * 365.25 - months * 30.4167)
 
 const loaded = `
                       .ohhs+:\`                     navn.me
@@ -33,12 +33,4 @@ const loaded = `
                          .:+oyyo.
 `
 
-if (import.meta.env.PROD) {
-  const logWelcome = () => console.log(loaded)
-
-  if (document.readyState === 'complete') {
-    logWelcome()
-  } else {
-    window.addEventListener('load', logWelcome, { once: true })
-  }
-}
+window.addEventListener('load', () => console.log(loaded), { once: true })

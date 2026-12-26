@@ -1,11 +1,12 @@
 .desktop {
   position: relative;
-  container-type: inline-size;
   height: 100%;
+  background: white;
   color: black;
 }
 
-.desktop > svg {
+.frame,
+.frame > svg {
   display: block;
   width: 100%;
   height: 100%;
@@ -26,12 +27,18 @@
   position: absolute;
   inset: 19.5% 2.125% 8.33333% 0;
   overflow: auto;
+  overscroll-behavior-y: none;
+  scrollbar-width: none;
   pointer-events: auto;
   user-select: text;
 }
 
+.page::-webkit-scrollbar {
+  display: none;
+}
+
 @media (min-resolution: 2.5dppx) {
-  .desktop > svg image {
+  .frame image {
     image-rendering: pixelated;
   }
 }

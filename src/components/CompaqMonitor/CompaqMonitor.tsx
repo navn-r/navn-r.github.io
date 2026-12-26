@@ -15,8 +15,10 @@ export function CompaqMonitor({
   const paint = (name: string) => `url(#${id}-${name})`
 
   return (
-    <div className={styles.monitor}>
-      <MonitorCase powered={powered} worn={worn} />
+    <div className={styles.monitor} data-powered={powered}>
+      <div className={styles.case} data-nosnippet=''>
+        <MonitorCase powered={powered} worn={worn} />
+      </div>
       <div className={styles.glass} style={glassStyle}>
         {powered && (
           <div className={styles.raster} style={rasterStyle}>
@@ -66,26 +68,6 @@ export function CompaqMonitor({
             <stop offset='.83' stopColor='#090e16' stopOpacity='.19' />
             <stop offset='1' stopColor='#010306' stopOpacity='.8' />
           </radialGradient>
-          <radialGradient id={`${id}-sheen`} cx='.26' cy='.96' r='.77'>
-            <stop stopColor='#aeced0' stopOpacity='.17' />
-            <stop offset='.62' stopColor='#8babb6' stopOpacity='.043' />
-            <stop offset='1' stopColor='#7894ad' stopOpacity='0' />
-          </radialGradient>
-          <linearGradient id={`${id}-sides`}>
-            <stop stopColor='#010309' stopOpacity='.93' />
-            <stop offset='.024' stopColor='#010309' stopOpacity='.57' />
-            <stop offset='.066' stopColor='#030912' stopOpacity='0' />
-            <stop offset='.91' stopColor='#030912' stopOpacity='0' />
-            <stop offset='1' stopColor='#010309' stopOpacity='.78' />
-          </linearGradient>
-          <linearGradient id={`${id}-shade`} x2='0' y2='1'>
-            <stop stopColor='#010105' stopOpacity='.86' />
-            <stop offset='.023' stopColor='#06070a' stopOpacity='.31' />
-            <stop offset='.16' stopColor='#13151d' stopOpacity='0' />
-            <stop offset='.93' stopColor='#13151d' stopOpacity='0' />
-            <stop offset='.982' stopColor='#050509' stopOpacity='.12' />
-            <stop offset='1' stopColor='#000' stopOpacity='.72' />
-          </linearGradient>
           <filter
             id={`${id}-frost`}
             x='0'
@@ -103,6 +85,28 @@ export function CompaqMonitor({
         </defs>
         {!powered && (
           <g>
+            <defs>
+              <radialGradient id={`${id}-sheen`} cx='.26' cy='.96' r='.77'>
+                <stop stopColor='#aeced0' stopOpacity='.17' />
+                <stop offset='.62' stopColor='#8babb6' stopOpacity='.043' />
+                <stop offset='1' stopColor='#7894ad' stopOpacity='0' />
+              </radialGradient>
+              <linearGradient id={`${id}-sides`}>
+                <stop stopColor='#010309' stopOpacity='.93' />
+                <stop offset='.024' stopColor='#010309' stopOpacity='.57' />
+                <stop offset='.066' stopColor='#030912' stopOpacity='0' />
+                <stop offset='.91' stopColor='#030912' stopOpacity='0' />
+                <stop offset='1' stopColor='#010309' stopOpacity='.78' />
+              </linearGradient>
+              <linearGradient id={`${id}-shade`} x2='0' y2='1'>
+                <stop stopColor='#010105' stopOpacity='.86' />
+                <stop offset='.023' stopColor='#06070a' stopOpacity='.31' />
+                <stop offset='.16' stopColor='#13151d' stopOpacity='0' />
+                <stop offset='.93' stopColor='#13151d' stopOpacity='0' />
+                <stop offset='.982' stopColor='#050509' stopOpacity='.12' />
+                <stop offset='1' stopColor='#000' stopOpacity='.72' />
+              </linearGradient>
+            </defs>
             <rect {...glass} fill={paint('sheen')} />
             <rect {...glass} fill={paint('sides')} />
             <rect {...glass} fill={paint('shade')} />

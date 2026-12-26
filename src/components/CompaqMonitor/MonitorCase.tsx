@@ -1,11 +1,10 @@
 import { useId } from 'react'
 import caseWear from './case-wear.webp'
-import keyWear from './key-wear.webp'
-import powerWear from './power-wear.webp'
 import { glass, lamp, viewBox } from './geometry'
 
-const housing =
-  'M 49 8 Q 615 -5 1181 8 Q 1220 9 1221 40 L 1230 1035 Q 1230 1060 1199 1063 Q 615 1100 31 1063 Q 0 1060 0 1035 L 9 40 Q 10 9 49 8 Z'
+const upperRim = 'M 0 1035 L 9 40 Q 10 9 49 8 Q 615 -5 1181 8 Q 1220 9 1221 40 L 1230 1035'
+const lowerRim = 'Q 1230 1060 1199 1063 Q 615 1100 31 1063 Q 0 1060 0 1035'
+const housing = `${upperRim} ${lowerRim} Z`
 const panel = 'M 85 1056 V 932 Q 615 928 1145 932 V 1056'
 const powerSymbol = 'M 924 985 A 9 9 0 1 0 936 985 M 930 981 V 990'
 const foot =
@@ -116,6 +115,7 @@ export function MonitorCase({ powered, worn }: { powered: boolean; worn: boolean
     <svg viewBox={viewBox} aria-hidden='true' focusable='false'>
       <defs>
         {Object.entries(gradients).map(([name, stops]) => {
+          if (powered && name === 'phosphor') return null
           const vertical = ['recess', 'key'].includes(name)
           const diagonal = ['engraving', 'button'].includes(name)
           return (
@@ -241,7 +241,8 @@ export function MonitorCase({ powered, worn }: { powered: boolean; worn: boolean
       <path d={housing} fill={paint('silver')} />
       <path d={housing} fill={paint('finish')} />
       <path d={housing} fill={paint('light')} />
-      <path d={housing} fill={paint('bounce')} stroke={paint('rim')} strokeWidth='2' />
+      <path d={housing} fill={paint('bounce')} />
+      <path d={upperRim} fill='none' stroke={paint('rim')} strokeWidth='2' />
       <g clipPath={paint('shell')}>
         <path
           d='M 0 950 Q 26 957 85 957 M 1145 957 Q 1204 957 1230 950'
@@ -273,14 +274,11 @@ export function MonitorCase({ powered, worn }: { powered: boolean; worn: boolean
           transform='translate(-1 -2)'
         />
         <path d='M 0 1045 Q 615 1078 1230 1045 V 1084 H 0 Z' fill={paint('underside')} />
-        <path
-          d='M 0 1052 Q 615 1084 1230 1052'
-          fill='none'
-          stroke={paint('rim')}
-          strokeWidth='2'
-          opacity='.65'
-        />
         {worn && <path d={housing} fill={paint('patina')} />}
+      </g>
+      <g fill='none' stroke={paint('rim')} strokeWidth='2' filter={paint('bevel')}>
+        <path d='M 0 1052 Q 615 1084 1230 1052' clipPath={paint('shell')} opacity='.65' />
+        <path d={`M 1230 1035 ${lowerRim}`} opacity='.45' />
       </g>
 
       <g
@@ -382,13 +380,7 @@ export function MonitorCase({ powered, worn }: { powered: boolean; worn: boolean
       <circle cx='874' cy='990' r='7.5' fill='#47484c' />
       <circle {...lamp} fill={powered ? paint('lamp') : '#11151b'} />
       <ellipse cx='872' cy='989' rx='2.7' ry='1.6' fill='#fff' opacity='.42' />
-      {worn && (
-        <g clipPath={paint('shell')}>
-          <image href={caseWear} width='1230' height='1084' />
-          <image href={keyWear} x='440' y='946' width='350' height='90' />
-          <image href={powerWear} x='842' y='928' width='160' height='132' />
-        </g>
-      )}
+      {worn && <image href={caseWear} width='1230' height='1084' clipPath={paint('shell')} />}
     </svg>
   )
 }

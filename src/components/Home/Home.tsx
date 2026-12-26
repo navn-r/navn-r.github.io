@@ -1,30 +1,35 @@
 import type { ComponentProps } from 'react'
+import { city, github, jobTitle, linkedin, resume, university } from '../../profile'
 import styles from './Home.module.css'
 
 function Link(props: ComponentProps<'a'>) {
-  return <a target='_blank' rel='noopener noreferrer nofollow' {...props} />
+  return <a target='_blank' rel='noopener noreferrer' {...props} />
 }
 
 export function Home() {
   return (
     <article className={styles.home}>
-      <p>Hey, I’m Navinn. (/nɜvɪn/)</p>
+      <h1>
+        Hey, I’m Navinn. <span data-nosnippet=''>(/nɜvɪn/)</span>
+      </h1>
       <p>
-        I'm a Software Engineer based in New York City, originally from Toronto. I currently work at{' '}
+        I'm a {jobTitle} based in {city}, originally from Toronto. I currently work at{' '}
         <Link href='https://stripe.com'>Stripe</Link>, and previously at{' '}
         <Link href='https://www.meta.com'>Meta</Link>.
       </p>
       <p>
-        I graduated from the <Link href='https://www.utoronto.ca/'>University of Toronto</Link>
+        I graduated from the <Link href='https://www.utoronto.ca/'>{university}</Link>
         {' in 2024 with a degree in Computer Science.'}
       </p>
-      <nav aria-label='Links'>
-        <Link href='/resume'>Resume</Link>
-        <Link href='https://github.com/navn-r'>GitHub</Link>
-        <Link href='https://linkedin.com/in/navn-r'>LinkedIn</Link>
-        <Link href='mailto:me@navn.me'>Email</Link>
-        <Link href='/notes'>Course Notes</Link>
+      <nav aria-label='Primary'>
+        <Link href={resume}>Resume</Link>
+        <Link href={github}>GitHub</Link>
+        <Link href={linkedin}>LinkedIn</Link>
       </nav>
+      <div className={styles.secondary} data-nosnippet=''>
+        <Link href='mailto:me@navn.me'>Email</Link>
+        <Link href='/notes/'>Course Notes</Link>
+      </div>
     </article>
   )
 }
