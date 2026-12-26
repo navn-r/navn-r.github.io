@@ -3,7 +3,7 @@
   isolation: isolate;
 }
 
-.monitor[data-powered='true']::before {
+.monitor::before {
   content: '';
   position: absolute;
   z-index: -1;
@@ -21,6 +21,7 @@
 
 .surface,
 .raster,
+.glass::before,
 .glass::after,
 .raster::after {
   position: absolute;
@@ -34,14 +35,20 @@
   background-color: #181e23;
 }
 
-.glass:empty {
-  background-color: transparent;
-  mix-blend-mode: screen;
-}
-
+.glass::before,
 .glass::after,
 .raster::after {
   content: '';
+}
+
+.glass::before {
+  z-index: 1;
+  background: radial-gradient(
+    ellipse 90% 78% at 18% -15%,
+    #d8eaff20,
+    #bedbff0e 44%,
+    transparent 83%
+  );
 }
 
 .glass::after {
@@ -53,7 +60,6 @@
 
 .raster {
   margin: auto;
-  color: white;
   border-radius: 0.48% / 0.64%;
 }
 
@@ -64,27 +70,31 @@
 }
 
 .raster::after {
-  --bar: 1px;
+  --pitch: calc(100% / 1440);
+  --phosphors-rgb:
+    #ff93aa, #8cedbd var(--pitch), #7cb2ff calc(2 * var(--pitch)), #ff93aa calc(3 * var(--pitch));
   border-radius: inherit;
-  background: repeating-linear-gradient(
-    to right,
-    #ffaaaa 0 var(--bar),
-    #aaffaa var(--bar) calc(2 * var(--bar)),
-    #aaaaff calc(2 * var(--bar)) calc(3 * var(--bar))
-  );
-  mix-blend-mode: multiply;
-  opacity: 0.12;
+  background:
+    repeating-linear-gradient(60deg, var(--phosphors-rgb)),
+    repeating-linear-gradient(120deg, var(--phosphors-rgb));
+  background-blend-mode: multiply;
+  opacity: 0.11;
 }
 
-@media (min-resolution: 2dppx) {
-  .raster::after {
-    --bar: 0.5px;
+/* WebKit blurs the filtered screen when the user zooms with two fingers. */
+@media (pointer: fine) {
+  .content {
+    filter: var(--phosphors);
   }
 }
 
-@media (min-resolution: 3dppx) {
-  .raster::after {
-    --bar: calc(1px / 3);
+@media (pointer: coarse) {
+  .glass {
+    container-type: inline-size;
+  }
+
+  .raster {
+    box-shadow: 0 0 0.65cqw #d2e7ff70;
   }
 }
 

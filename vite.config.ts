@@ -8,19 +8,25 @@ const staticPage: Plugin = {
   name: 'static-page',
   enforce: 'post',
   transformIndexHtml() {
-    return [{ tag: 'script', attrs: { type: 'module', src: '/src/main.tsx' }, injectTo: 'body' }]
+    return [
+      {
+        tag: 'script',
+        attrs: { type: 'module', src: '/src/browser/development.tsx' },
+        injectTo: 'body',
+      },
+    ]
   },
   async generateBundle(_, bundle) {
     const css = Object.keys(bundle).find((file) => file.endsWith('.css'))
-    const app = bundle['App.js']
-    const browser = bundle['browser.js']
-    if (!css || app?.type !== 'chunk' || browser?.type !== 'chunk') {
+    const main = bundle['main.js']
+    const browser = bundle['production.js']
+    if (!css || main?.type !== 'chunk' || browser?.type !== 'chunk') {
       throw new Error('Missing stylesheet, page, or browser script')
     }
 
-    const appUrl = `data:text/javascript;base64,${Buffer.from(app.code).toString('base64')}`
-    const { App } = await import(appUrl)
-    const page = renderToStaticMarkup(createElement(App))
+    const mainUrl = `data:text/javascript;base64,${Buffer.from(main.code).toString('base64')}`
+    const { Page } = await import(mainUrl)
+    const page = renderToStaticMarkup(createElement(Page))
     const script = renderToStaticMarkup(createElement('script', { type: 'module' }, browser.code))
     const template = await readFile('index.html', 'utf8')
     const html = template
@@ -28,7 +34,7 @@ const staticPage: Plugin = {
       .replace('</body>', () => `\n    ${page}\n    ${script}\n  </body>`)
 
     this.emitFile({ type: 'asset', fileName: 'index.html', source: html })
-    delete bundle[app.fileName]
+    delete bundle[main.fileName]
     delete bundle[browser.fileName]
   },
 }
@@ -43,7 +49,7 @@ export default defineConfig({
     cssMinify: true,
     minify: true,
     rolldownOptions: {
-      input: ['src/App.tsx', 'src/browser.ts'],
+      input: ['src/main.tsx', 'src/browser/production.ts'],
       // Node needs absolute URLs for imports from a data URL.
       output: { paths: (id) => import.meta.resolve(id) },
     },

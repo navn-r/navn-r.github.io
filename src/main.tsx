@@ -1,4 +1,18 @@
-import { createRoot } from 'react-dom/client'
-import { App } from './App'
+import './styles/global.css'
+import { App } from './app/App'
+import { name, structuredData } from './app/profile'
+import { WindowsXP } from './desktop/WindowsXP'
+import { CompaqMonitor } from './monitor/CompaqMonitor'
 
-createRoot(document.body).render(<App />)
+export function Page() {
+  return (
+    <main>
+      <CompaqMonitor>
+        <WindowsXP pageName={name}>
+          <App />
+        </WindowsXP>
+      </CompaqMonitor>
+      <script type='application/ld+json'>{JSON.stringify(structuredData)}</script>
+    </main>
+  )
+}

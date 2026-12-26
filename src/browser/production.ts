@@ -1,4 +1,4 @@
 import './console'
-import { startClock } from './components/WindowsXP/clock'
+import { startClock } from '../desktop/clock'
 
 startClock(document.getElementById('clock'))

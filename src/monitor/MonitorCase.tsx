@@ -45,15 +45,6 @@ const gradients = {
     [0.96, '#707785'],
     [1, '#68717e'],
   ],
-  phosphor: [
-    [0, '#080e15'],
-    [0.054, '#233338'],
-    [0.19, '#2c3c40'],
-    [0.4, '#21303a'],
-    [0.69, '#151f29'],
-    [0.9, '#10181e'],
-    [1, '#070b10'],
-  ],
   recess: [
     [0, '#40444c'],
     [0.017, '#777e86'],
@@ -107,7 +98,7 @@ const gradients = {
   ],
 } as const
 
-export function MonitorCase({ powered, worn }: { powered: boolean; worn: boolean }) {
+export function MonitorCase() {
   const id = useId()
   const paint = (name: string) => `url(#${id}-${name})`
 
@@ -115,7 +106,6 @@ export function MonitorCase({ powered, worn }: { powered: boolean; worn: boolean
     <svg viewBox={viewBox} aria-hidden='true' focusable='false'>
       <defs>
         {Object.entries(gradients).map(([name, stops]) => {
-          if (powered && name === 'phosphor') return null
           const vertical = ['recess', 'key'].includes(name)
           const diagonal = ['engraving', 'button'].includes(name)
           return (
@@ -214,14 +204,12 @@ export function MonitorCase({ powered, worn }: { powered: boolean; worn: boolean
           <stop offset='.86' stopColor='#9ec422' />
           <stop offset='1' stopColor='#5c6b12' />
         </radialGradient>
-        {worn && (
-          <linearGradient id={`${id}-patina`} x1='.16' y1='0' x2='.31' y2='1'>
-            <stop stopColor='#b48a47' stopOpacity='.17' />
-            <stop offset='.29' stopColor='#bdaa77' stopOpacity='.085' />
-            <stop offset='.74' stopColor='#ac9463' stopOpacity='.055' />
-            <stop offset='1' stopColor='#947246' stopOpacity='.16' />
-          </linearGradient>
-        )}
+        <linearGradient id={`${id}-patina`} x1='.16' y1='0' x2='.31' y2='1'>
+          <stop stopColor='#b48a47' stopOpacity='.17' />
+          <stop offset='.29' stopColor='#bdaa77' stopOpacity='.085' />
+          <stop offset='.74' stopColor='#ac9463' stopOpacity='.055' />
+          <stop offset='1' stopColor='#947246' stopOpacity='.16' />
+        </linearGradient>
         <clipPath id={`${id}-shell`}>
           <path d={housing} />
         </clipPath>
@@ -274,19 +262,14 @@ export function MonitorCase({ powered, worn }: { powered: boolean; worn: boolean
           transform='translate(-1 -2)'
         />
         <path d='M 0 1045 Q 615 1078 1230 1045 V 1084 H 0 Z' fill={paint('underside')} />
-        {worn && <path d={housing} fill={paint('patina')} />}
+        <path d={housing} fill={paint('patina')} />
       </g>
       <g fill='none' stroke={paint('rim')} strokeWidth='2' filter={paint('bevel')}>
         <path d='M 0 1052 Q 615 1084 1230 1052' clipPath={paint('shell')} opacity='.65' />
         <path d={`M 1230 1035 ${lowerRim}`} opacity='.45' />
       </g>
 
-      <g
-        transform='translate(132 71) scale(.071)'
-        fill='#aa1830'
-        opacity={worn ? 0.82 : 1}
-        fillRule='evenodd'
-      >
+      <g transform='translate(132 71) scale(.071)' fill='#aa1830' opacity='.82' fillRule='evenodd'>
         <path d='M280,1 H146 C69,1 56,19 34,77 Q20,115 7,160 C-15,238 10,275 77,279 Q135,283 199,274 L220,206 Q166,218 113,215 C78,213 79,199 96,148 L117,83 Q125,64 148,64 H262 Z' />
         <path d='M354,2 C319,6 299,22 286,46 Q268,84 250,146 C225,228 238,275 317,279 Q356,280 399,279 C462,275 473,248 495,190 Q515,136 525,89 C540,27 517,1 421,1 Q384,0 354,2 Z M395,52 C451,49 451,62 444,89 Q419,184 403,212 C395,229 377,229 353,228 C318,228 314,218 321,186 Q338,117 356,75 C364,57 373,52 395,52 Z' />
         <path d='M495,273 L577,1 H655 Q692,1 700,39 L710,96 L752,42 C782,3 794,1 832,1 H887 L805,273 H728 L788,75 L674,214 H659 L634,74 L573,273 Z' />
@@ -319,13 +302,7 @@ export function MonitorCase({ powered, worn }: { powered: boolean; worn: boolean
         fill={paint('texture')}
         opacity='.083'
       />
-      <rect
-        {...glass}
-        fill={powered ? 'none' : paint('phosphor')}
-        stroke='#080b0e'
-        strokeWidth='4'
-        paintOrder='stroke'
-      />
+      <rect {...glass} fill='none' stroke='#080b0e' strokeWidth='4' />
       <g fill='#30353b' fontFamily='Verdana, Arial, sans-serif' fontSize='13' textAnchor='middle'>
         <text x='509' y='965'>
           menu
@@ -373,14 +350,14 @@ export function MonitorCase({ powered, worn }: { powered: boolean; worn: boolean
         strokeWidth='1.8'
       />
       <circle cx='930' cy='990' r='31' fill={paint('texture')} opacity='.083' />
-      <g fill='none' strokeLinecap='round' strokeWidth='3.2' opacity={worn ? 0.74 : 1}>
+      <g fill='none' strokeLinecap='round' strokeWidth='3.2' opacity='.74'>
         <path d={powerSymbol} stroke='#e2e8ef' transform='translate(-.8 1.5)' />
         <path d={powerSymbol} stroke={paint('engraving')} />
       </g>
       <circle cx='874' cy='990' r='7.5' fill='#47484c' />
-      <circle {...lamp} fill={powered ? paint('lamp') : '#11151b'} />
+      <circle {...lamp} fill={paint('lamp')} />
       <ellipse cx='872' cy='989' rx='2.7' ry='1.6' fill='#fff' opacity='.42' />
-      {worn && <image href={caseWear} width='1230' height='1084' clipPath={paint('shell')} />}
+      <image href={caseWear} width='1230' height='1084' clipPath={paint('shell')} />
     </svg>
   )
 }

@@ -1,14 +1,14 @@
 import type { ComponentProps } from 'react'
-import { city, github, jobTitle, linkedin, resume, university } from '../../profile'
-import styles from './Home.module.css'
+import { city, github, jobTitle, linkedin, resume, university } from './profile'
+import styles from './App.module.css'
 
 function Link(props: ComponentProps<'a'>) {
   return <a target='_blank' rel='noopener noreferrer' {...props} />
 }
 
-export function Home() {
+export function App() {
   return (
-    <article className={styles.home}>
+    <article className={styles.app}>
       <h1>
         Hey, I’m Navinn. <span data-nosnippet=''>(/nɜvɪn/)</span>
       </h1>

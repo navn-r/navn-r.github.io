@@ -1,23 +1,24 @@
-.home {
+.app {
   padding: 1em;
+  color: #04081a;
   font-family: 'Times New Roman', Times, serif;
 }
 
-.home h1 {
+.app h1 {
   margin: 1em 0;
   font: inherit;
 }
 
-.home h1,
-.home p {
+.app h1,
+.app p {
   max-width: 44ch;
 }
 
-.home a {
-  color: #000052;
+.app a {
+  color: #0b319e;
 }
 
-.home nav,
+.app nav,
 .secondary {
   display: flex;
   flex-wrap: wrap;

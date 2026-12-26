@@ -18,9 +18,12 @@ React updates the page when you edit a component.
 
 ## Page content
 
-- Edit the bio and secondary links in `src/components/Home/Home.tsx`.
-- Edit the profile details and primary links in `src/profile.ts`. The page and its structured data use the same values.
+- Edit the bio and secondary links in `src/app/App.tsx`.
+- Edit the profile details and primary links in `src/app/profile.ts`. React uses these values for the page and its structured data.
 - Edit the page title and search description in `index.html`.
+
+In `src/main.tsx`, React renders `App` inside the Windows XP window.
+Edit the window and clock in `src/desktop/` and the CRT in `src/monitor/`.
 
 ## Production build
 
@@ -33,7 +36,7 @@ bun run preview
 
 The build script checks the TypeScript files. React renders the page to `dist/index.html`
 at build time. Vite writes the stylesheet and images to `dist/assets` with content hashes in their filenames.
-The browser runs one inline script from `src/browser.ts` for the console greeting and the local clock.
+The browser runs one inline script from `src/browser/production.ts` for the console greeting and the local clock.
 The page works with JavaScript disabled, but the clock stays blank.
 
 GitHub Actions builds and deploys the site to GitHub Pages after a push to `main`.
