@@ -6,23 +6,32 @@
 
 .desktop {
   position: relative;
-  height: 100%;
-  background: white;
+  box-sizing: border-box;
+  min-height: inherit;
+  padding-block: 14.625% 6.25%;
 }
 
-.frame {
-  height: 100%;
-}
-
-.frame > svg {
-  display: block;
-  width: 100%;
-  height: 100%;
+.toolbar,
+.taskbar {
   font:
     11px 'Desktop Pixels',
     Tahoma,
     Arial,
     sans-serif;
+  position: absolute;
+  display: block;
+}
+
+.toolbar {
+  top: var(--drop);
+  left: calc(-1 * var(--flare));
+  width: calc(100% + 2 * var(--flare));
+}
+
+.taskbar {
+  bottom: -0.5px;
+  left: calc(-1 * var(--spread));
+  width: calc(100% + 2 * var(--spread));
 }
 
 .title {
@@ -31,20 +40,14 @@
 }
 
 .page {
-  position: absolute;
-  inset: 19.5% 2.125% 8.33333% 0;
-  overflow: auto;
-  overscroll-behavior-y: none;
-  scrollbar-width: none;
+  position: relative;
+  padding: var(--drop) var(--scrollbar) 0 0;
+  font-family: 'Times New Roman', Times, serif;
   pointer-events: auto;
   user-select: text;
 }
 
-.page::-webkit-scrollbar {
-  display: none;
-}
-
-@media (pointer: coarse) {
+@media (pointer: coarse) and (width >= 49rem) {
   .page {
     text-shadow:
       -0.2px 0 0.25px #0ff5,
@@ -53,7 +56,7 @@
 }
 
 @media (pointer: coarse) and (min-resolution: 2.5dppx) {
-  .frame image {
+  .desktop image {
     image-rendering: pixelated;
   }
 }

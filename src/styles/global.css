@@ -1,5 +1,7 @@
 html {
   background: #0c0d10 url('./grain.svg?inline');
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
 }
 
 body {
@@ -8,10 +10,12 @@ body {
 
 main {
   display: grid;
-  grid-template-columns: min(92%, 85vh);
+  grid-template-columns: min(92%, max(38rem, 85svh));
   place-content: center;
-  min-height: 100vh;
-  overflow: hidden;
+  box-sizing: border-box;
+  min-height: 100svh;
+  padding-block: min(4svh, 5vw);
+  overflow: clip;
   pointer-events: none;
   user-select: none;
 }

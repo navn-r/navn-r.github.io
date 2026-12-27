@@ -29,7 +29,10 @@ const caseHeightMm = 16 * 25.4
 const screenWidthMm = 312
 const screenHeightMm = 234
 
+const rasterHeight = (screenHeightMm / caseHeightMm) * height
+
 export const rasterStyle = {
-  width: percent((screenWidthMm / caseWidthMm) * width, glass.width),
-  height: percent((screenHeightMm / caseHeightMm) * height, glass.height),
+  '--screen-width': `${(screenWidthMm / caseWidthMm) * 100}cqw`,
+  marginTop: percent(glass.y + (glass.height - rasterHeight) / 2, width),
+  '--tube': `${(rasterHeight / width) * 100}cqw`,
 }

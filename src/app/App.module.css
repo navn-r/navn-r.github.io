@@ -1,17 +1,32 @@
 .app {
   padding: 1em;
   color: #04081a;
-  font-family: 'Times New Roman', Times, serif;
+  font-size: min(4.84cqw, max(1rem, 1.4rem - 0.82vw));
+  line-height: clamp(1.15em, 1.9rem - 1.55vw, 1.65em);
+  overflow-wrap: anywhere;
 }
 
 .app h1 {
-  margin: 1em 0;
   font: inherit;
 }
 
 .app h1,
 .app p {
+  margin-block: clamp(1em, 3rem - 6.5cqw, 2em);
   max-width: 44ch;
+}
+
+@container (width < 38rem) {
+  .app p {
+    text-wrap: balance;
+    max-width: clamp(13.5em, 100cqw - 10em, 44ch);
+    min-height: calc(3lh + clamp(0px, 17rem - 50cqw, 1lh));
+  }
+
+  .app p + p {
+    max-width: clamp(13.5em, 100cqw - 14em, 44ch);
+    min-height: calc(2lh + clamp(0px, 19rem - 50cqw, 1lh));
+  }
 }
 
 .app a {

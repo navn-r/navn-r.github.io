@@ -1,21 +1,41 @@
 .monitor {
   position: relative;
+  display: grid;
+  container-type: inline-size;
   isolation: isolate;
 }
 
-.monitor::before,
-.monitor::after {
+.case,
+.raster {
+  --feed: clamp(0px, (49rem - 100vw) * 0.66, 93.7cqw);
+  --pull: max(0px, 21.25rem - 100vw);
+  --drop: min(96cqw, var(--pull) * (2 + tan(atan2(var(--pull), 1rem))));
+  --light: clamp(0, 1 - tan(atan2(var(--drop), 56cqw)), 1);
+  --lift: clamp(0, tan(atan2(var(--feed), 12cqw)), 1);
+  grid-area: 1 / 1;
+  position: relative;
+  align-self: start;
+  min-width: 0;
+}
+
+.case::before,
+.case::after {
   content: '';
   position: absolute;
   z-index: -1;
   inset: -40% -50% -20%;
 }
 
-.monitor::before {
+.case::before,
+.spill {
+  opacity: var(--light);
+}
+
+.case::before {
   background: radial-gradient(ellipse closest-side, #c3dfff30 25%, #8ebdff0e 62%, transparent);
 }
 
-.monitor::after {
+.case::after {
   background: radial-gradient(ellipse 21% 3% at 50% 86%, #000c 35%, transparent);
 }
 
@@ -26,10 +46,8 @@
 }
 
 .surface,
-.raster,
 .glass::before,
-.glass::after,
-.raster::after {
+.glass::after {
   position: absolute;
   inset: 0;
 }
@@ -37,18 +55,21 @@
 .glass {
   position: absolute;
   overflow: hidden;
-  isolation: isolate;
   background-color: #0a0d11;
 }
 
 .glass::before,
-.glass::after,
-.raster::after {
+.glass::after {
   content: '';
 }
 
+.surface,
 .glass::before {
   z-index: 1;
+  mask-image: linear-gradient(black 62%, rgb(0 0 0 / calc(1 - var(--lift))) 69%);
+}
+
+.glass::before {
   background: radial-gradient(
     ellipse 90% 78% at 18% -15%,
     #d8eaff20,
@@ -58,26 +79,146 @@
 }
 
 .glass::after {
-  z-index: -1;
   background: linear-gradient(#131c28, #1a2025 28% 81%, #121b26);
 }
 
 .raster {
-  margin: auto;
-  border-radius: 0.48% / 0.64%;
+  --overscan: calc(var(--screen-width) * 0.05);
+  --scrollbar: calc(var(--screen-width) * 0.02125);
+  --spread: min(3.1cqw, var(--feed) * 0.16);
+  --contact: calc(var(--tube) - 2.1cqw);
+  --released: clamp(0, tan(atan2(var(--drop) - var(--contact), 40cqw)), 1);
+  --flare: clamp(0px, (var(--drop) - var(--contact)) * 0.22, var(--spread));
+  --inset: calc(var(--spread) - var(--flare));
+  --bend: max(var(--contact) - 0.72cqw, var(--drop) + 14cqw);
+  --seam: ellipse 114cqw 12cqw at 50% -9.5cqw;
+  --lip: calc(var(--contact) - 2.5cqw);
+  --band: calc(var(--tube) - var(--lip));
+  --curl: calc(0.34cqw * var(--lift));
+  --length: calc(100% - var(--bend) - var(--curl));
+  --arc: min(14.5cqw, var(--length) * 0.22);
+  --taper: clamp(0px, (var(--feed) - 18cqw) * 0.14, 3.2cqw);
+  --waist: calc(var(--bend) + var(--length) * 0.54);
+  --right: calc(100% - var(--taper) * 0.73);
+  --edge: shape(
+    from var(--inset) 0,
+    hline to calc(100% - var(--inset)),
+    vline to var(--bend),
+    curve to 100% calc(var(--bend) + var(--arc)) with calc(100% - var(--inset))
+      calc(var(--bend) + var(--arc) * 0.32) / 100% calc(var(--bend) + var(--arc) * 0.48),
+    curve to var(--right) var(--waist) with 100% calc(var(--bend) + var(--arc) * 1.24) /
+      var(--right) calc(var(--waist) - var(--arc) * 0.42),
+    curve to 100% calc(100% - var(--curl)) with var(--right)
+      calc(var(--waist) + var(--arc) * 0.99) / 100% calc(100% - var(--arc) * 1.12),
+    curve to 0 calc(100% - var(--curl)) with 50% calc(100% + var(--curl)),
+    curve to var(--taper) var(--waist) with 0 calc(100% - var(--arc) * 0.97) / var(--taper)
+      calc(var(--waist) + var(--arc) * 0.71),
+    curve to 0 calc(var(--bend) + var(--arc)) with var(--taper)
+      calc(var(--waist) - var(--arc) * 0.94) / 0 calc(var(--bend) + var(--arc) * 1.46),
+    curve to var(--inset) var(--bend) with 0 calc(var(--bend) + var(--arc) * 0.48) / var(--inset)
+      calc(var(--bend) + var(--arc) * 0.32),
+    close
+  );
+  justify-self: center;
+  width: var(--screen-width);
+  min-height: calc(var(--tube) + var(--feed) + var(--drop));
+  border-radius: 0.37cqw;
+}
+
+@supports not (clip-path: shape(from 0 0, hline to 100%, vline to 100%, close)) {
+  .raster {
+    --spread: 0px;
+    --edge: none;
+  }
+}
+
+.shadow {
+  position: absolute;
+  inset: max(var(--tube), var(--drop)) calc(-1 * var(--spread)) 0;
+  border-radius: 6% 7% 47% 35% / 8cqw 10cqw 4cqw 3cqw;
+  background: #04050d;
+  filter: blur(2.3cqw);
+  box-shadow: 0.3cqw 2cqw 3.5cqw #010108a3;
+  opacity: calc(0.86 * var(--lift));
+  transform: translate(1.9cqw, 2.2cqw);
 }
 
 .content {
-  height: 100%;
+  position: relative;
+  min-height: inherit;
+  padding-inline: var(--spread);
+  margin-inline: calc(-1 * var(--spread));
+  clip-path: var(--edge);
   border-radius: inherit;
   overflow: hidden;
 }
 
-.raster::after {
+.projection {
+  position: relative;
+  min-height: inherit;
+  display: grid;
+  padding-inline: var(--overscan);
+  margin-inline: calc(-1 * var(--overscan));
+  filter: var(--refraction);
+  background: #f1f0e9;
+}
+
+.projection::before {
+  content: '';
+  position: absolute;
+  inset: 0 calc(var(--overscan) - var(--spread));
+  clip-path: var(--edge);
+  transform: translateX(calc(-1 * var(--scrollbar)));
+  background: white;
+}
+
+.projection > * {
+  grid-area: 1 / 1;
+}
+
+.refraction {
+  flood-opacity: calc(var(--lift) * 0.46);
+}
+
+.display {
+  position: relative;
+  mix-blend-mode: multiply;
+  height: var(--tube);
   --pitch: calc(100% / 1440);
   --phosphors-rgb:
     #ff93aa, #8cedbd var(--pitch), #7cb2ff calc(2 * var(--pitch)), #ff93aa calc(3 * var(--pitch));
-  border-radius: inherit;
+  background:
+    radial-gradient(ellipse 77% 90% at 54% 44%, #d3eeff1a 15%, #4569923d 74%, #13274070),
+    linear-gradient(116deg, transparent 64%, #eeffff29 66%, transparent 76%),
+    repeating-linear-gradient(#18355718 0 0.45px, transparent 0.86px 2px);
+  mask:
+    linear-gradient(black, black) top / 100% calc(var(--lip) + 1px) no-repeat,
+    radial-gradient(var(--seam), black 99%, rgb(0 0 0 / calc(1 - var(--lift) * 7)) 101%) bottom /
+      100% var(--band) no-repeat;
+}
+
+.display::before {
+  content: '';
+  position: absolute;
+  inset: var(--lip) 0 auto;
+  height: var(--band);
+  opacity: var(--lift);
+  background: radial-gradient(
+    var(--seam),
+    transparent 83%,
+    #253b5519 89%,
+    #13263e4a 95%,
+    #e0eeff61 97.5%,
+    #f6fcff6a 98.6%,
+    #24344b52 100%,
+    transparent 103%
+  );
+}
+
+.display::after {
+  content: '';
+  position: absolute;
+  inset: 0;
   background:
     repeating-linear-gradient(60deg, var(--phosphors-rgb)),
     repeating-linear-gradient(120deg, var(--phosphors-rgb));
@@ -85,20 +226,100 @@
   opacity: 0.11;
 }
 
-/* WebKit blurs the filtered screen when the user zooms with two fingers. */
-@media (pointer: fine) {
+.paper {
+  position: absolute;
+  inset: max(var(--lip), var(--drop) - 16cqw) 0 0;
+  opacity: var(--lift);
+  background:
+    radial-gradient(
+      var(--seam),
+      #17233778 100%,
+      #303d515e 104%,
+      #4751632e 114%,
+      #5157660d 129%,
+      transparent 150%
+    ),
+    linear-gradient(
+      177deg,
+      transparent 6cqw,
+      #ffffff21 13cqw,
+      #3434410b 22cqw,
+      #38384520 32cqw,
+      #3d3e4e2e 38cqw,
+      #41485b17 46cqw,
+      transparent 60cqw
+    ),
+    linear-gradient(
+      177deg,
+      transparent 53%,
+      #34354612 65%,
+      #fafaff1c 80%,
+      #29334326 97%,
+      #1015283b
+    ),
+    linear-gradient(103deg, #ffffff29, transparent 28%, #12112506 73%, #302e3c19);
+  mask-image: radial-gradient(var(--seam), transparent 99.8%, black 100%);
+}
+
+.paper::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: url('./paper.webp') center bottom / 184px 184px;
+  opacity: 0.065;
+}
+
+.raster::before {
+  content: '';
+  position: absolute;
+  inset: var(--drop) 0 auto;
+  height: max(0px, var(--tube) - var(--drop));
+  opacity: var(--light);
+  box-shadow: 0 0 0.6cqw #d2e7ff7a;
+  border-radius: inherit;
+  mask-image: linear-gradient(black 91%, rgb(0 0 0 / calc(1 - var(--lift))));
+  mask-clip: no-clip;
+}
+
+@media (width < 21.25rem) {
+  .raster {
+    transform-origin: center calc(var(--drop) + 60cqw);
+    rotate: calc(-2.8deg * var(--released));
+  }
+
   .content {
-    filter: var(--phosphors);
+    mask-image: linear-gradient(transparent var(--drop), black var(--drop));
   }
 }
 
-@media (pointer: coarse) {
-  .glass {
-    container-type: inline-size;
+@media (width >= 49rem) {
+  .shadow,
+  .display::before,
+  .paper {
+    display: none;
+  }
+
+  .display {
+    mix-blend-mode: normal;
+  }
+
+  .projection {
+    filter: none;
   }
 
   .raster {
-    box-shadow: 0 0 0.65cqw #d2e7ff70;
+    --edge: none;
+  }
+
+  /* WebKit blurs the filtered screen when the user zooms with two fingers. */
+  @media (pointer: fine) {
+    .content {
+      filter: var(--phosphors);
+    }
+
+    .raster::before {
+      content: none;
+    }
   }
 }
 
@@ -110,7 +331,7 @@
   html[data-power] .monitor {
     --warmup: 1.45s linear var(--power-state, paused);
 
-    &::before,
+    .case::before,
     .spill,
     .glass::after {
       animation: emission var(--warmup);
@@ -123,11 +344,9 @@
     }
 
     .raster::before {
+      box-shadow: none;
       content: '';
-      position: absolute;
-      inset: 0;
       z-index: 1;
-      border-radius: inherit;
       background: #ffe5ac;
       mix-blend-mode: multiply;
       opacity: 0;
