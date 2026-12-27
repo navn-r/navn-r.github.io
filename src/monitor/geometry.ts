@@ -35,4 +35,5 @@ export const rasterStyle = {
   '--screen-width': `${(screenWidthMm / caseWidthMm) * 100}cqw`,
   marginTop: percent(glass.y + (glass.height - rasterHeight) / 2, width),
   '--tube': `${(rasterHeight / width) * 100}cqw`,
+  '--rim-inset': (0.021 * width) / rasterHeight,
 }

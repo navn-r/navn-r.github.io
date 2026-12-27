@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react'
 import { startClock } from './clock'
-import frame from './frame.png'
+import frame from './frame.webp'
 import styles from './WindowsXP.module.css'
 
 const address = 'http://www.navn.me/index.html'

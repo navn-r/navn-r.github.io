@@ -1,4 +1,5 @@
 .monitor {
+  --lift: clamp(0, tan(atan2(44rem - 100vw, 32px)), 1);
   position: relative;
   display: grid;
   min-height: min(34.25rem, 92svh);
@@ -8,7 +9,6 @@
 
 .case,
 .raster {
-  --lift: clamp(0, tan(atan2(var(--overhang, 44rem - 100vw), 32px)), 1);
   --pull: max(0px, 21.25rem - 100vw);
   --drop: min(96cqw, var(--pull) * (2 + tan(atan2(var(--pull), 1rem))));
   --light: clamp(0, 1 - tan(atan2(var(--drop), 56cqw)), 1);
@@ -85,7 +85,9 @@
 .raster {
   --overscan: calc(var(--screen-width) * 0.05);
   --scrollbar: calc(var(--screen-width) * 0.02125);
-  --lip-y: calc(var(--tube) - 2.1cqw * var(--lift));
+  --lip-y: calc(var(--tube) * (1 - var(--rim-inset) * var(--lift)));
+  --rim-top: calc(var(--lip-y) - 2.5cqw);
+  --rim: ellipse 114cqw 12cqw at 50% -9.5cqw;
   --released: clamp(0, tan(atan2(var(--drop) - var(--lip-y), 40cqw)), 1);
   --radius: 1083cqw;
   --seam: circle var(--radius) at 50% calc(var(--lip-y) - var(--radius));
@@ -97,13 +99,13 @@
 
 .shadow {
   position: absolute;
-  inset: max(var(--tube), var(--drop)) -0.65cqw 0;
+  inset: max(var(--lip-y), var(--drop)) -0.6cqw 0;
   background: #100e13;
-  border-radius: 8% 8% 42% 42% / 2cqw 2cqw 3cqw 3cqw;
-  filter: blur(1.25cqw);
-  box-shadow: 0.5cqw 1.1cqw 3cqw #08071099;
-  opacity: calc(0.56 * var(--lift) * var(--paper-alpha));
-  transform: translate(0.5cqw, 1.4cqw);
+  border-radius: 8% 8% 45% 48% / 2cqw 2cqw 3cqw 4cqw;
+  filter: blur(0.64cqw);
+  box-shadow: 0.75cqw 1.1cqw 2.6cqw 0.45cqw #080710a6;
+  opacity: calc(0.6 * var(--lift));
+  transform: translate(0.45cqw, 1.3cqw);
 }
 
 .sheet {
@@ -126,6 +128,15 @@
   overflow: clip;
 }
 
+.monitor:not([data-contained]) .content {
+  --screen: rgb(0 0 0 / var(--screen-alpha));
+  --print: rgb(0 0 0 / calc(var(--lift) + (1 - var(--lift)) * var(--screen-alpha)));
+  mask:
+    linear-gradient(transparent var(--drop), black var(--drop)),
+    radial-gradient(var(--seam), var(--screen) calc(100% - 0.35cqw), var(--print) 100%);
+  mask-composite: intersect;
+}
+
 .projection {
   position: relative;
   min-height: inherit;
@@ -144,33 +155,76 @@
   background: #f1f0e9;
 }
 
+.projection::after {
+  content: '';
+  position: absolute;
+  inset: 0 var(--overscan);
+  background:
+    url('./paper.webp') center bottom / 96px 96px,
+    url('./ink.webp') center bottom / 152px 320px;
+  background-blend-mode: color-burn;
+  mix-blend-mode: screen;
+  opacity: var(--lift);
+  mask-image: radial-gradient(var(--seam), transparent calc(100% - 2px), black calc(100% + 6px));
+}
+
 .projection > * {
   grid-area: 1 / 1;
 }
 
 .refraction {
-  flood-opacity: calc(var(--lift) * 0.28);
+  flood-opacity: calc(var(--lift) * 0.58);
 }
 
 .display {
-  position: relative;
+  opacity: calc(1 - var(--lift));
+}
+
+.tint {
+  opacity: var(--lift);
   mix-blend-mode: multiply;
+  mask:
+    linear-gradient(black, black) top / 100% calc(var(--rim-top) + 1px) no-repeat,
+    radial-gradient(var(--rim), black 99%, transparent 101%) bottom / 100%
+      calc(var(--tube) - var(--rim-top)) no-repeat;
+}
+
+.display,
+.tint {
+  position: relative;
   height: var(--tube);
   --pitch: calc(100% / 1440);
   --phosphors-rgb:
     #ff93aa, #8cedbd var(--pitch), #7cb2ff calc(2 * var(--pitch)), #ff93aa calc(3 * var(--pitch));
   background:
-    radial-gradient(ellipse 77% 90% at 54% 44%, #d3eeff1a 15%, #4569923d 74%, #13274070),
+    radial-gradient(
+      ellipse 77% 90% at 54% 44%,
+      #d3eeff1a 15%,
+      rgb(69 105 146 / calc(0.24 - 0.055 * var(--lift))) 74%,
+      #13274070
+    ),
     linear-gradient(116deg, transparent 64%, #eeffff29 66%, transparent 76%),
     repeating-linear-gradient(#18355718 0 0.45px, transparent 0.86px 2px);
-  mask-image: radial-gradient(
-    var(--seam),
-    black calc(100% - 24px),
-    rgb(0 0 0 / calc(1 - var(--lift))) calc(100% + 7px)
+}
+
+.tint::before {
+  content: '';
+  position: absolute;
+  inset: var(--rim-top) 0 0;
+  background: radial-gradient(
+    var(--rim),
+    transparent 83%,
+    #253b5519 89%,
+    #13263e4a 95%,
+    #e0eeff61 97.5%,
+    #f6fcff6a 98.6%,
+    #24344b52 100%,
+    transparent 103%
   );
 }
 
-.display::after {
+.display::after,
+.tint::after {
   content: '';
   position: absolute;
   inset: 0;
@@ -183,17 +237,17 @@
 
 .paper {
   position: absolute;
-  inset: 0;
+  inset: var(--rim-top) 0 0;
   opacity: var(--lift);
-  mask-image: radial-gradient(var(--seam), transparent calc(100% - 18px), black 100%);
+  mask-image: radial-gradient(var(--rim), transparent 99.8%, black 100%);
   background:
     radial-gradient(
-      var(--seam),
-      transparent calc(100% - 18px),
-      #2333462e calc(100% - 5px),
-      #52566010 calc(100% + 2px),
-      #fffef955 calc(100% + 12px),
-      transparent calc(100% + 24px)
+      var(--rim),
+      #17233778 100%,
+      #303d515e 104%,
+      #4751632e 114%,
+      #5157660d 129%,
+      transparent 150%
     ),
     linear-gradient(
         177deg,
@@ -203,10 +257,10 @@
         #38353f1b 29cqw,
         transparent 51cqw
       )
-      0 var(--lip-y) / 100% 100% no-repeat,
-    linear-gradient(105deg, #fffbef16, transparent 42%, #29253609),
+      0 2.5cqw / 100% 100% no-repeat,
+    linear-gradient(99deg, #fff9e81f, transparent 43%, #302d3819),
     linear-gradient(175deg, transparent 76%, #2825300e 94%, #fcfbf711),
-    #e5e1d727;
+    #e8dfca29;
 }
 
 .paper::before,
@@ -218,14 +272,38 @@
 
 .paper::before {
   background: url('./paper.webp') 50% 100% / 144px 144px;
-  opacity: 0.06;
+  mix-blend-mode: multiply;
+  opacity: 0.08;
+}
+
+@media (width >= 49rem) {
+  .monitor {
+    --lift: 0;
+  }
+
+  @container style(--lift: 0) {
+    .projection::after,
+    .paper::before {
+      background-image: none;
+    }
+  }
 }
 
 .paper::after {
   box-shadow:
-    inset 1px 0 #fffefab0,
-    inset -1px -1px #fffffa99;
-  background: radial-gradient(ellipse 60% 4cqw at 50% 101%, #191a231a, transparent);
+    inset 1px 0 #fffefadd,
+    inset -1px -1px #fff9e8a6;
+  background:
+    radial-gradient(
+      var(--rim),
+      rgb(10 13 20 / calc(0.72 * (1 - var(--screen-alpha)))) 100%,
+      var(--reflection, transparent) 118%,
+      transparent 270%
+    ),
+    radial-gradient(ellipse 20% 10cqw at 0 102%, #fffbea45, transparent),
+    radial-gradient(ellipse 15% 8cqw at 100% 101%, #fffbea26, transparent),
+    radial-gradient(ellipse 60% 4cqw at 50% 101%, #191a231c, transparent),
+    linear-gradient(transparent calc(100% - 8cqw), #bfb8a722);
 }
 
 .raster::before {
@@ -233,8 +311,8 @@
   position: absolute;
   inset: var(--drop) 0 auto;
   height: max(0px, var(--tube) - var(--drop));
-  opacity: var(--light);
-  box-shadow: 0 0 0.6cqw #d2e7ff7a;
+  opacity: calc(var(--light) * var(--screen-alpha));
+  box-shadow: 0 0 calc(0.6cqw + 0.6cqw * var(--lift)) #d2e7ff7a;
   border-radius: inherit;
   mask-image: linear-gradient(black 91%, rgb(0 0 0 / calc(1 - var(--lift))));
   mask-clip: no-clip;
@@ -245,36 +323,38 @@
     transform-origin: center calc(var(--drop) + 60cqw);
     rotate: calc(-2.8deg * var(--released));
   }
-
-  .content {
-    mask-image: linear-gradient(transparent var(--drop), black var(--drop));
-  }
 }
 
 .monitor[data-contained] {
   .shadow,
+  .projection::after,
   .paper {
     display: none;
-  }
-
-  .display {
-    mix-blend-mode: normal;
   }
 
   .sheet,
   .projection {
     filter: none;
   }
+}
 
-  /* WebKit blurs the filtered screen when the user zooms with two fingers. */
-  @media (pointer: fine) {
-    .content {
-      filter: var(--phosphors);
-    }
+.phosphors {
+  flood-opacity: calc(1 - var(--lift));
+}
 
-    .raster::before {
-      content: none;
-    }
+/* WebKit blurs the filtered screen when the user zooms with two fingers. */
+@media (pointer: fine) {
+  .monitor[data-contained] .content,
+  .monitor[data-lifting] .raster {
+    filter: var(--phosphors);
+  }
+
+  .monitor[data-lifting] .raster::before {
+    opacity: calc(var(--lift) * var(--screen-alpha));
+  }
+
+  .monitor[data-contained] .raster::before {
+    content: none;
   }
 }
 
@@ -284,10 +364,10 @@
   initial-value: 1;
 }
 
-@property --paper-alpha {
-  syntax: '<number>';
-  inherits: true;
-  initial-value: 1;
+@property --reflection {
+  syntax: '<color>';
+  inherits: false;
+  initial-value: transparent;
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -324,29 +404,16 @@
 
     &:not([data-contained]) {
       .raster {
+        animation: screenPower var(--warmup);
+      }
+
+      .paper::after {
         animation:
-          screenPower var(--warmup),
-          paperFade 0.78s ease-out 0.32s backwards var(--power-state, paused);
+          roomLight 0.48s ease-out var(--power-state, paused),
+          reflectedLight var(--warmup);
       }
 
-      .raster::before {
-        opacity: calc(var(--light) * var(--screen-alpha));
-      }
-
-      .content {
-        --screen: rgb(0 0 0 / var(--screen-alpha));
-        --print: rgb(0 0 0 / var(--paper-alpha));
-        mask:
-          linear-gradient(transparent var(--drop), black var(--drop)),
-          radial-gradient(
-            var(--seam),
-            var(--screen) calc(100% - 4px),
-            var(--print) calc(100% + 4px)
-          );
-        mask-composite: intersect;
-      }
-
-      .display {
+      .tint {
         animation: warmGlass var(--warmup);
       }
     }
@@ -405,9 +472,28 @@
   }
 }
 
-@keyframes paperFade {
+@keyframes roomLight {
   from {
-    --paper-alpha: 0;
+    background-color: #30231827;
+  }
+}
+
+@keyframes reflectedLight {
+  0%,
+  19% {
+    --reflection: #281c1659;
+  }
+
+  39% {
+    --reflection: #563b1c2e;
+  }
+
+  54% {
+    --reflection: #ffd59724;
+  }
+
+  72% {
+    --reflection: #b7dbff1a;
   }
 }
 
@@ -415,22 +501,18 @@
   0%,
   19% {
     background-color: #ffe5ac;
-    backdrop-filter: brightness(0.64) contrast(3.5);
   }
 
   38% {
     background-color: #ffe5acdd;
-    backdrop-filter: brightness(0.79) contrast(1.7);
   }
 
   60% {
     background-color: #ffe5ac24;
-    backdrop-filter: brightness(0.94) contrast(1.14);
   }
 
   82% {
     background-color: transparent;
-    backdrop-filter: none;
   }
 }
 

@@ -1,9 +1,10 @@
 .app {
-  --gap: clamp(0.5em, max(4.75cqw - 1.3rem, 2.4rem - 3.8vw), 0.75em);
-  padding: max(0.85em, var(--gap) * 1.5) clamp(0.6em, 5cqw - 0.8rem, 1em);
+  --narrow: max(0px, 43.75rem - 100vw);
+  --gap: min(0.75em, clamp(0.625rem, 4.04svh - 1.3rem, 0.85rem) + var(--narrow) * 0.04);
+  padding: max(0.85em, var(--gap) * 1.5) max(0.6em, 1em - var(--narrow) * 0.1);
   color: #04081a;
-  font-size: min(6.05cqw, max(1.25rem, 1.75rem - 1.025vw));
-  line-height: clamp(1.12em, max(3.6cqw, 1.9rem - 1.04vw), 1.3em);
+  font-size: min(6.05cqw, 1.25rem + var(--narrow) * 0.015, 1.4375rem);
+  line-height: min(1.3em, 1.625rem, max(1.4rem, 3.06svh) + var(--narrow) * 0.02);
   overflow-wrap: anywhere;
 }
 
@@ -15,7 +16,15 @@
 .app p {
   margin-block: var(--gap);
   text-wrap: balance;
-  max-width: 44ch;
+  max-width: clamp(11em, 20em - (var(--narrow) - 3.75rem) * 1.5, 20em);
+  min-height: calc(
+    3lh + clamp(0px, var(--narrow) - 2rem, 1lh) + clamp(0px, var(--narrow) - 8rem, 1lh)
+  );
+}
+
+.app p + p {
+  max-width: clamp(11em, 21em - var(--narrow) * 4.4, 20em);
+  min-height: min(4lh, 2lh + var(--narrow) * 1.7);
 }
 
 .app a {

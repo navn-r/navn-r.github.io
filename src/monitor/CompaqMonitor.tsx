@@ -8,6 +8,11 @@ import styles from './CompaqMonitor.module.css'
 
 const rasterWidth = 800
 const rasterHeight = 600
+const colorChannels = [
+  ['R', 'G', '1 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0'],
+  ['G', 'B', '0 0 0 0 0  0 1 0 0 0  0 0 0 0 0  0 0 0 1 0'],
+  ['B', 'R', '0 0 0 0 0  0 0 0 0 0  0 0 1 0 0  0 0 0 1 0'],
+] as const
 
 function rasterBlur(pixels: number) {
   return `${pixels / rasterWidth} ${pixels / rasterHeight}`
@@ -25,25 +30,32 @@ function Refraction({ id }: { id: string }) {
       height='100%'
     >
       <feFlood floodColor='#808080' result='flat' />
-      <feImage href={contact} preserveAspectRatio='xMidYMin meet' />
+      <feImage data-contact='' href={contact} preserveAspectRatio='xMidYMin meet' />
       <feComposite in2='flat' operator='over' result='offset' />
-      <feDisplacementMap
-        in='SourceGraphic'
-        in2='offset'
-        scale='.006'
-        xChannelSelector='R'
-        yChannelSelector='G'
+      {colorChannels.map(([x, y, matrix]) => (
+        <Fragment key={x}>
+          <feDisplacementMap
+            in='SourceGraphic'
+            in2='offset'
+            scale='.012'
+            xChannelSelector={x}
+            yChannelSelector={y}
+          />
+          <feColorMatrix values={matrix} result={x} />
+        </Fragment>
+      ))}
+      <feBlend in='R' in2='G' mode='screen' />
+      <feBlend in2='B' mode='screen' result='channels' />
+      <feBlend in='channels' in2='SourceGraphic' mode='lighten' result='light' />
+      <feBlend in='channels' in2='SourceGraphic' mode='darken' result='ink' />
+      {/* In contact.webp, blue exceeds red only on the paper side of the rim. */}
+      <feColorMatrix
+        in='offset'
+        values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -12 0 12 0 0'
+        result='print'
       />
-      <feColorMatrix values='.76 0 0 0 0  0 .5 0 0 0  0 0 .24 0 0  0 0 0 1 0' result='red' />
-      <feDisplacementMap
-        in='SourceGraphic'
-        in2='offset'
-        scale='.006'
-        xChannelSelector='B'
-        yChannelSelector='G'
-      />
-      <feColorMatrix values='.24 0 0 0 0  0 .5 0 0 0  0 0 .76 0 0  0 0 0 1 0' />
-      <feComposite in2='red' operator='arithmetic' k2='1' k3='1' result='split' />
+      <feComposite in='ink' in2='print' operator='in' />
+      <feComposite in2='light' operator='over' result='split' />
       <feFlood className={styles.refraction} result='strength' />
       <feComposite in='split' in2='strength' operator='in' />
       <feComposite in2='SourceGraphic' operator='over' />
@@ -88,6 +100,52 @@ function PaperBend({ id }: { id: string }) {
   )
 }
 
+function Phosphors({ id }: { id: string }) {
+  return (
+    <filter
+      id={`${id}-phosphors`}
+      primitiveUnits='objectBoundingBox'
+      colorInterpolationFilters='sRGB'
+    >
+      <feColorMatrix
+        in='SourceGraphic'
+        values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  .63 2.16 .21 0 -2'
+        result='highlights'
+      />
+      <feGaussianBlur in='SourceGraphic' stdDeviation={rasterBlur(2.75)} result='tight' />
+      <feComponentTransfer in='tight' result='halo'>
+        <feFuncA type='linear' slope='.55' />
+      </feComponentTransfer>
+      <feGaussianBlur in='highlights' stdDeviation={rasterBlur(32)} result='wide' />
+      <feComponentTransfer in='wide' result='glow'>
+        <feFuncA type='linear' slope='.1' />
+      </feComponentTransfer>
+      <feOffset in='SourceGraphic' dx={0.4 / rasterWidth} result='shift' />
+      <feComposite in='shift' in2='SourceGraphic' operator='atop' />
+      <feColorMatrix values='1 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0' result='red' />
+      <feColorMatrix
+        in='SourceGraphic'
+        values='0 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 1 0'
+        result='cyan'
+      />
+      <feBlend in='red' in2='cyan' mode='screen' result='split' />
+      <feComposite in='split' in2='SourceAlpha' operator='in' />
+      <feComposite in2='wide' operator='out' />
+      <feComponentTransfer result='fringe'>
+        <feFuncA type='linear' slope='.24' />
+      </feComponentTransfer>
+      <feComposite in='fringe' in2='SourceGraphic' operator='atop' result='display' />
+      <feComposite in='display' in2='halo' operator='over' result='emission' />
+      <feBlend in='glow' in2='emission' mode='screen' result='lit' />
+      <feGaussianBlur stdDeviation={rasterBlur(0.5)} />
+      <feComposite in2='lit' operator='arithmetic' k2='.37' k3='.63' result='phosphors' />
+      <feFlood className={styles.phosphors} result='strength' />
+      <feComposite in='phosphors' in2='strength' operator='in' />
+      <feComposite in2='SourceGraphic' operator='over' />
+    </filter>
+  )
+}
+
 export function CompaqMonitor({ children }: { children: ReactNode }) {
   const id = useId()
   const paint = (name: string) => `url(#${id}-${name})`
@@ -111,44 +169,7 @@ export function CompaqMonitor({ children }: { children: ReactNode }) {
           <defs>
             <Refraction id={id} />
             <PaperBend id={id} />
-            <filter
-              id={`${id}-phosphors`}
-              primitiveUnits='objectBoundingBox'
-              colorInterpolationFilters='sRGB'
-            >
-              <feColorMatrix
-                in='SourceGraphic'
-                values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  .63 2.16 .21 0 -2'
-                result='highlights'
-              />
-              <feGaussianBlur in='SourceGraphic' stdDeviation={rasterBlur(2.75)} result='tight' />
-              <feComponentTransfer in='tight' result='halo'>
-                <feFuncA type='linear' slope='.55' />
-              </feComponentTransfer>
-              <feGaussianBlur in='highlights' stdDeviation={rasterBlur(32)} result='wide' />
-              <feComponentTransfer in='wide' result='glow'>
-                <feFuncA type='linear' slope='.1' />
-              </feComponentTransfer>
-              <feOffset in='SourceGraphic' dx={0.4 / rasterWidth} result='shift' />
-              <feComposite in='shift' in2='SourceGraphic' operator='atop' />
-              <feColorMatrix values='1 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0' result='red' />
-              <feColorMatrix
-                in='SourceGraphic'
-                values='0 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 1 0'
-                result='cyan'
-              />
-              <feBlend in='red' in2='cyan' mode='screen' result='split' />
-              <feComposite in='split' in2='SourceAlpha' operator='in' />
-              <feComposite in2='wide' operator='out' />
-              <feComponentTransfer result='fringe'>
-                <feFuncA type='linear' slope='.24' />
-              </feComponentTransfer>
-              <feComposite in='fringe' in2='SourceGraphic' operator='atop' result='display' />
-              <feComposite in='display' in2='halo' operator='over' result='emission' />
-              <feBlend in='glow' in2='emission' mode='screen' result='lit' />
-              <feGaussianBlur stdDeviation={rasterBlur(0.5)} />
-              <feComposite in2='lit' operator='arithmetic' k2='.37' k3='.63' />
-            </filter>
+            <Phosphors id={id} />
             <radialGradient id={`${id}-edge`} cx='.5' cy='.52' r='.7'>
               <stop offset='.47' stopColor='#0a0d17' stopOpacity='0' />
               <stop offset='.83' stopColor='#090e16' stopOpacity='.19' />
@@ -193,6 +214,7 @@ export function CompaqMonitor({ children }: { children: ReactNode }) {
             <div className={styles.projection}>
               {children}
               <div className={styles.display} aria-hidden='true' data-screen='' />
+              <div className={styles.tint} aria-hidden='true' />
             </div>
             <div className={styles.paper} aria-hidden='true' />
           </div>

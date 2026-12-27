@@ -39,8 +39,13 @@ const staticPage: Plugin = {
   },
 }
 
-export default defineConfig({
+export default defineConfig(({ command }) => ({
   plugins: [react(), staticPage],
+  css: {
+    modules: {
+      generateScopedName: command === 'build' ? '_[hash:base64:5]' : undefined,
+    },
+  },
   build: {
     ssr: true,
     emitAssets: true,
@@ -54,4 +59,4 @@ export default defineConfig({
       output: { paths: (id) => import.meta.resolve(id) },
     },
   },
-})
+}))
