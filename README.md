@@ -36,9 +36,10 @@ bun run preview
 
 The build script checks the TypeScript files. React renders the page to `dist/index.html`
 at build time. Vite writes the stylesheet and images to `dist/assets` with content hashes in their filenames.
-The script in `index.html` starts the CRT animation when the page loads. User input ends the animation.
-The browser skips the animation when you request reduced motion or disable JavaScript.
-The script in `src/browser/production.ts` prints the console greeting and sets the local clock.
+The script in `index.html` starts the CRT warm-up and a separate fade for the paper.
+User input or a window resize ends both animations. The browser skips them when you request reduced motion or disable JavaScript.
+The script in `src/browser/production.ts` prints the console greeting, sets the local clock, and measures how far the desktop extends below the glass.
+CSS uses this distance to adjust the light and shadow on the paper. With JavaScript disabled, the browser estimates the effect from the viewport width.
 The clock shows 10:16 PM when you disable JavaScript.
 
 GitHub Actions builds and deploys the site to GitHub Pages after a push to `main`.

@@ -13,7 +13,7 @@ export function App() {
         Hey, I’m Navinn. <span data-nosnippet=''>(/nɜvɪn/)</span>
       </h1>
       <p>
-        I'm a {jobTitle} based in {city}, originally from Toronto. I currently work at{' '}
+        I'm a {jobTitle} based in <span>{city}</span>, originally from Toronto. I currently work at{' '}
         <Link href='https://stripe.com'>Stripe</Link>, and previously at{' '}
         <Link href='https://www.meta.com'>Meta</Link>.
       </p>

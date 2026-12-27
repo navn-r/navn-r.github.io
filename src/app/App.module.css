@@ -1,43 +1,37 @@
 .app {
-  padding: 1em;
+  --gap: clamp(0.5em, max(4.75cqw - 1.3rem, 2.4rem - 3.8vw), 0.75em);
+  padding: max(0.85em, var(--gap) * 1.5) clamp(0.6em, 5cqw - 0.8rem, 1em);
   color: #04081a;
-  font-size: min(4.84cqw, max(1rem, 1.4rem - 0.82vw));
-  line-height: clamp(1.15em, 1.9rem - 1.55vw, 1.65em);
+  font-size: min(6.05cqw, max(1.25rem, 1.75rem - 1.025vw));
+  line-height: clamp(1.12em, max(3.6cqw, 1.9rem - 1.04vw), 1.3em);
   overflow-wrap: anywhere;
 }
 
 .app h1 {
   font: inherit;
+  margin: 0;
 }
 
-.app h1,
 .app p {
-  margin-block: clamp(1em, 3rem - 6.5cqw, 2em);
+  margin-block: var(--gap);
+  text-wrap: balance;
   max-width: 44ch;
-}
-
-@container (width < 38rem) {
-  .app p {
-    text-wrap: balance;
-    max-width: clamp(13.5em, 100cqw - 10em, 44ch);
-    min-height: calc(3lh + clamp(0px, 17rem - 50cqw, 1lh));
-  }
-
-  .app p + p {
-    max-width: clamp(13.5em, 100cqw - 14em, 44ch);
-    min-height: calc(2lh + clamp(0px, 19rem - 50cqw, 1lh));
-  }
 }
 
 .app a {
   color: #0b319e;
 }
 
+.app p span,
+.app p a {
+  white-space: nowrap;
+}
+
 .app nav,
 .secondary {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.5em 1em;
+  gap: 0.5em clamp(0.45em, 7cqw - 1rem, 1em);
 }
 
 .secondary {

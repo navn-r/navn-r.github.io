@@ -3,8 +3,10 @@ Microsoft Windows XP and Internet Explorer graphics belong to Microsoft Corporat
 The taskbar, active task button, caption, window controls, scrollbar buttons,
 Start button background and Windows flag come from NullTale's WinXp pack.
 The Go, Search and Favorites icons come from its 16 and 32 pixel icon sheets.
-The fixed labels use the pack's Tahoma and Franklin Gothic Medium Italic fonts.
+The Start button uses the pack's Franklin Gothic Medium Italic font.
 https://nulltale.itch.io/
+
+The other fixed labels use Tahoma.
 
 The printer icon uses resource 17 from the Windows XP shell32.dll icon archive.
 https://github.com/bartekl1/windows-ui-assets/tree/21970f48b8f66b4d44742cb30388c1454512d681/Icons/Windows%20XP/ico/shell32.dll

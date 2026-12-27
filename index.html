@@ -20,7 +20,7 @@
 
         root.dataset.power = 'cold'
         let timeout = setTimeout(finish, 2000)
-        for (const event of ['keydown', 'pointerdown', 'wheel', 'focusin']) {
+        for (const event of ['keydown', 'pointerdown', 'wheel', 'focusin', 'resize']) {
           window.addEventListener(event, finish, { passive: true, signal })
         }
         window.addEventListener(

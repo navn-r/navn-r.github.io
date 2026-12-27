@@ -1,5 +1,7 @@
-import { useId, type ReactNode } from 'react'
+import { Fragment, useId, type ReactNode } from 'react'
 import contact from './contact.webp?inline'
+import sheet from './sheet.webp?inline'
+import { observeOverflow } from './overflow'
 import { MonitorCase } from './MonitorCase'
 import { glass, glassStyle, lampStyle, rasterStyle, viewBox } from './geometry'
 import styles from './CompaqMonitor.module.css'
@@ -28,7 +30,7 @@ function Refraction({ id }: { id: string }) {
       <feDisplacementMap
         in='SourceGraphic'
         in2='offset'
-        scale='.009'
+        scale='.006'
         xChannelSelector='R'
         yChannelSelector='G'
       />
@@ -36,7 +38,7 @@ function Refraction({ id }: { id: string }) {
       <feDisplacementMap
         in='SourceGraphic'
         in2='offset'
-        scale='.009'
+        scale='.006'
         xChannelSelector='B'
         yChannelSelector='G'
       />
@@ -49,6 +51,43 @@ function Refraction({ id }: { id: string }) {
   )
 }
 
+function PaperBend({ id }: { id: string }) {
+  return (
+    <filter
+      id={`${id}-bend`}
+      primitiveUnits='objectBoundingBox'
+      x='0'
+      y='0'
+      width='100%'
+      height='100%'
+      colorInterpolationFilters='sRGB'
+    >
+      <feImage href={sheet} preserveAspectRatio='xMidYMin slice' result='surface' />
+      <feFlood className={styles.flat} floodColor='#808000' />
+      <feComposite in2='surface' operator='over' result='offset' />
+      {[-0.036, 0, 0.036].map((bias, index) => (
+        <Fragment key={bias}>
+          <feColorMatrix
+            in='offset'
+            values={`1 0 ${bias} 0 0  0 1 ${bias} 0 0  0 0 0 0 0  0 0 0 1 0`}
+            result='sample'
+          />
+          <feDisplacementMap
+            in='SourceGraphic'
+            in2='sample'
+            scale='.016'
+            xChannelSelector='R'
+            yChannelSelector='G'
+            result={`paper${index}`}
+          />
+        </Fragment>
+      ))}
+      <feComposite in='paper0' in2='paper2' operator='arithmetic' k2='.5' k3='.5' />
+      <feComposite in2='paper1' operator='arithmetic' k2='.6' k3='.4' />
+    </filter>
+  )
+}
+
 export function CompaqMonitor({ children }: { children: ReactNode }) {
   const id = useId()
   const paint = (name: string) => `url(#${id}-${name})`
@@ -56,16 +95,22 @@ export function CompaqMonitor({ children }: { children: ReactNode }) {
     ...rasterStyle,
     '--phosphors': paint('phosphors'),
     '--refraction': paint('refraction'),
+    '--paper-bend': paint('bend'),
   }
 
   return (
-    <div className={styles.monitor}>
+    <div
+      className={styles.monitor}
+      data-monitor=''
+      ref={import.meta.env.DEV ? observeOverflow : undefined}
+    >
       <div className={styles.case} data-nosnippet=''>
         <MonitorCase />
         <div className={styles.glass} style={glassStyle} />
         <svg className={styles.surface} viewBox={viewBox} aria-hidden='true' focusable='false'>
           <defs>
             <Refraction id={id} />
+            <PaperBend id={id} />
             <filter
               id={`${id}-phosphors`}
               primitiveUnits='objectBoundingBox'
@@ -141,14 +186,16 @@ export function CompaqMonitor({ children }: { children: ReactNode }) {
         </svg>
         <div aria-hidden='true' className={styles.lampDimmer} style={lampStyle} />
       </div>
-      <div className={styles.raster} style={screenStyle}>
+      <div className={styles.raster} style={screenStyle} data-raster=''>
         <div className={styles.shadow} aria-hidden='true' />
-        <div className={styles.content}>
-          <div className={styles.projection}>
-            {children}
-            <div className={styles.display} aria-hidden='true' />
+        <div className={styles.sheet}>
+          <div className={styles.content}>
+            <div className={styles.projection}>
+              {children}
+              <div className={styles.display} aria-hidden='true' data-screen='' />
+            </div>
+            <div className={styles.paper} aria-hidden='true' />
           </div>
-          <div className={styles.paper} aria-hidden='true' />
         </div>
       </div>
     </div>

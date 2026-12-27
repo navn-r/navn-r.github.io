@@ -14,24 +14,22 @@
 .toolbar,
 .taskbar {
   font:
-    11px 'Desktop Pixels',
+    12px 'Desktop Pixels',
     Tahoma,
     Arial,
     sans-serif;
   position: absolute;
   display: block;
+  width: 100%;
+  left: 0;
 }
 
 .toolbar {
   top: var(--drop);
-  left: calc(-1 * var(--flare));
-  width: calc(100% + 2 * var(--flare));
 }
 
 .taskbar {
   bottom: -0.5px;
-  left: calc(-1 * var(--spread));
-  width: calc(100% + 2 * var(--spread));
 }
 
 .title {
@@ -52,11 +50,5 @@
     text-shadow:
       -0.2px 0 0.25px #0ff5,
       0.2px 0 0.25px #f005;
-  }
-}
-
-@media (pointer: coarse) and (min-resolution: 2.5dppx) {
-  .desktop image {
-    image-rendering: pixelated;
   }
 }
