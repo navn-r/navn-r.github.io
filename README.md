@@ -16,6 +16,16 @@ bun run dev
 Vite starts the development server at http://localhost:5173 by default.
 React updates the page when you edit a component.
 
+## Commit messages
+
+Use [Conventional Commits 1.0.0](https://www.conventionalcommits.org/en/v1.0.0/).
+For example, use `feat(monitor): add a glass edge` or `fix: keep printed text in place`.
+Leave a blank line before the body. Use `!` before the colon or a `BREAKING CHANGE:` footer for a breaking change.
+
+With Git 2.54 or newer, `bun install` registers local checks for commits and pushes.
+Run `bun run commits:check` to check the history of the current branch.
+GitHub Actions checks the history on each branch push and pull request. Only `main` can deploy.
+
 ## Page content
 
 - Edit the bio and secondary links in `src/app/App.tsx`.
