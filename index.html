@@ -8,30 +8,42 @@
     <meta name="description" content="Software Engineer · NYC · University of Toronto" />
     <link rel="canonical" href="https://navn.me/" />
     <script>
-      if (matchMedia('(prefers-reduced-motion: no-preference)').matches) {
+      if (
+        window.CSS &&
+        CSS.registerProperty &&
+        window.AbortController &&
+        matchMedia('(prefers-reduced-motion: no-preference)').matches
+      ) {
         const root = document.documentElement
         const controller = new AbortController()
-        const { signal } = controller
+        const options = { passive: true, signal: controller.signal }
         const finish = () => {
           delete root.dataset.power
+          root.style.removeProperty('--warmup-layer')
           clearTimeout(timeout)
           controller.abort()
+        }
+
+        const start = () => {
+          clearTimeout(timeout)
+          root.dataset.power = 'starting'
+          timeout = setTimeout(finish, 2000)
+          requestAnimationFrame((startTime) => {
+            let frames = 0
+            requestAnimationFrame(function sample(now) {
+              if (controller.signal.aborted || now - startTime > 135) return
+              if (++frames < 6) requestAnimationFrame(sample)
+              else root.style.setProperty('--warmup-layer', 'filter')
+            })
+          })
         }
 
         root.dataset.power = 'cold'
         let timeout = setTimeout(finish, 2000)
         for (const event of ['keydown', 'pointerdown', 'wheel', 'focusin', 'resize']) {
-          window.addEventListener(event, finish, { passive: true, signal })
+          window.addEventListener(event, finish, options)
         }
-        window.addEventListener(
-          'load',
-          () => {
-            clearTimeout(timeout)
-            root.dataset.power = 'starting'
-            timeout = setTimeout(finish, 2000)
-          },
-          { signal },
-        )
+        window.addEventListener('load', start, options)
       }
     </script>
   </head>

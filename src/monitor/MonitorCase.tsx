@@ -1,6 +1,6 @@
 import { useId } from 'react'
 import caseWear from './case-wear.webp'
-import { glass, lamp, viewBox } from './geometry'
+import { filterBounds, glass, lamp, viewBox } from './geometry'
 
 const upperRim = 'M 0 1035 L 9 40 Q 10 9 49 8 Q 615 -5 1181 8 Q 1220 9 1221 40 L 1230 1035'
 const lowerRim = 'Q 1230 1060 1199 1063 Q 615 1100 31 1063 Q 0 1060 0 1035'
@@ -18,109 +18,90 @@ const keys = [
   'M 688 981 H 746 A 10 10 0 0 1 746 1001 H 688 Z',
 ]
 
-const gradients = {
-  silver: [
-    [0, '#485158'],
-    [0.009, '#8b949c'],
-    [0.018, '#d7e3e7'],
-    [0.029, '#f9ffff'],
-    [0.041, '#dfe8ec'],
-    [0.052, '#bcc6ca'],
-    [0.078, '#adb7bc'],
-    [0.16, '#c4ccd0'],
-    [0.38, '#b3bdc4'],
-    [0.68, '#a3abb3'],
-    [0.89, '#8b909a'],
-    [0.936, '#949aa2'],
-    [0.955, '#868e96'],
-    [0.974, '#626975'],
-    [0.989, '#373943'],
-    [1, '#22262c'],
-  ],
-  rim: [
-    [0, '#8d9ba3'],
-    [0.04, '#f4fbff'],
-    [0.31, '#cddae2'],
-    [0.71, '#949ca6'],
-    [0.96, '#707785'],
-    [1, '#68717e'],
-  ],
-  recess: [
-    [0, '#40444c'],
-    [0.017, '#777e86'],
-    [0.08, '#8d9398'],
-    [0.82, '#aaafb5'],
-    [0.978, '#dde3e6'],
-    [0.995, '#f5fcff'],
-    [1, '#c2c9ce'],
-  ],
-  engraving: [
-    [0, '#eef2f3'],
-    [0.5, '#a5a9ae'],
-    [1, '#5e6269'],
-  ],
-  base: [
-    [0, '#17191c'],
-    [0.034, '#5c6268'],
-    [0.084, '#2f3439'],
-    [0.18, '#181a1e'],
-    [0.52, '#111317'],
-    [0.83, '#08090c'],
-    [0.96, '#21242b'],
-    [1, '#414650'],
-  ],
-  band: [
-    [0, '#0f1012'],
-    [0.1, '#343940'],
-    [0.23, '#535a61'],
-    [0.38, '#24262a'],
-    [0.51, '#111217'],
-    [0.77, '#0d0e11'],
-    [0.94, '#3b4047'],
-    [1, '#111216'],
-  ],
-  key: [
-    [0, '#525860'],
-    [0.105, '#d0d7da'],
-    [0.185, '#f3faff'],
-    [0.31, '#d4dade'],
-    [0.48, '#b1b9c0'],
-    [0.78, '#969ca5'],
-    [0.92, '#898f99'],
-    [1, '#616570'],
-  ],
-  button: [
-    [0, '#f1f5f9'],
-    [0.18, '#c3cbd1'],
-    [0.55, '#9ba1aa'],
-    [0.94, '#858a93'],
-    [1, '#686e75'],
-  ],
-} as const
-
 export function MonitorCase() {
   const id = useId()
   const paint = (name: string) => `url(#${id}-${name})`
 
   return (
     <svg viewBox={viewBox} aria-hidden='true' focusable='false'>
-      <defs>
-        {Object.entries(gradients).map(([name, stops]) => {
-          const vertical = ['recess', 'key'].includes(name)
-          const diagonal = ['engraving', 'button'].includes(name)
-          return (
-            <linearGradient
-              key={name}
-              id={`${id}-${name}`}
-              x2={vertical ? 0 : 1}
-              y2={vertical || diagonal ? 1 : 0}
-            >
-              {stops.map(([offset, stopColor]) => (
-                <stop key={offset} offset={offset} stopColor={stopColor} />
-              ))}
-            </linearGradient>
-          )
-        })}
+      <defs colorInterpolationFilters='sRGB'>
+        <linearGradient id={`${id}-silver`}>
+          <stop stopColor='#485158' />
+          <stop offset='.009' stopColor='#8b949c' />
+          <stop offset='.018' stopColor='#d7e3e7' />
+          <stop offset='.029' stopColor='#f9ffff' />
+          <stop offset='.041' stopColor='#dfe8ec' />
+          <stop offset='.052' stopColor='#bcc6ca' />
+          <stop offset='.078' stopColor='#adb7bc' />
+          <stop offset='.16' stopColor='#c4ccd0' />
+          <stop offset='.38' stopColor='#b3bdc4' />
+          <stop offset='.68' stopColor='#a3abb3' />
+          <stop offset='.89' stopColor='#8b909a' />
+          <stop offset='.936' stopColor='#949aa2' />
+          <stop offset='.955' stopColor='#868e96' />
+          <stop offset='.974' stopColor='#626975' />
+          <stop offset='.989' stopColor='#373943' />
+          <stop offset='1' stopColor='#22262c' />
+        </linearGradient>
+        <linearGradient id={`${id}-rim`}>
+          <stop stopColor='#8d9ba3' />
+          <stop offset='.04' stopColor='#f4fbff' />
+          <stop offset='.31' stopColor='#cddae2' />
+          <stop offset='.71' stopColor='#949ca6' />
+          <stop offset='.96' stopColor='#707785' />
+          <stop offset='1' stopColor='#68717e' />
+        </linearGradient>
+        <linearGradient id={`${id}-recess`} x2='0' y2='1'>
+          <stop stopColor='#40444c' />
+          <stop offset='.017' stopColor='#777e86' />
+          <stop offset='.08' stopColor='#8d9398' />
+          <stop offset='.82' stopColor='#aaafb5' />
+          <stop offset='.978' stopColor='#dde3e6' />
+          <stop offset='.995' stopColor='#f5fcff' />
+          <stop offset='1' stopColor='#c2c9ce' />
+        </linearGradient>
+        <linearGradient id={`${id}-engraving`} y2='1'>
+          <stop stopColor='#eef2f3' />
+          <stop offset='.5' stopColor='#a5a9ae' />
+          <stop offset='1' stopColor='#5e6269' />
+        </linearGradient>
+        <linearGradient id={`${id}-base`}>
+          <stop stopColor='#17191c' />
+          <stop offset='.034' stopColor='#5c6268' />
+          <stop offset='.084' stopColor='#2f3439' />
+          <stop offset='.18' stopColor='#181a1e' />
+          <stop offset='.52' stopColor='#111317' />
+          <stop offset='.83' stopColor='#08090c' />
+          <stop offset='.96' stopColor='#21242b' />
+          <stop offset='1' stopColor='#414650' />
+        </linearGradient>
+        <linearGradient id={`${id}-band`}>
+          <stop stopColor='#0f1012' />
+          <stop offset='.1' stopColor='#343940' />
+          <stop offset='.23' stopColor='#535a61' />
+          <stop offset='.38' stopColor='#24262a' />
+          <stop offset='.51' stopColor='#111217' />
+          <stop offset='.77' stopColor='#0d0e11' />
+          <stop offset='.94' stopColor='#3b4047' />
+          <stop offset='1' stopColor='#111216' />
+        </linearGradient>
+        <linearGradient id={`${id}-key`} x2='0' y2='1'>
+          <stop stopColor='#525860' />
+          <stop offset='.105' stopColor='#d0d7da' />
+          <stop offset='.185' stopColor='#f3faff' />
+          <stop offset='.31' stopColor='#d4dade' />
+          <stop offset='.48' stopColor='#b1b9c0' />
+          <stop offset='.78' stopColor='#969ca5' />
+          <stop offset='.92' stopColor='#898f99' />
+          <stop offset='1' stopColor='#616570' />
+        </linearGradient>
+        <linearGradient id={`${id}-button`} y2='1'>
+          <stop stopColor='#f1f5f9' />
+          <stop offset='.18' stopColor='#c3cbd1' />
+          <stop offset='.55' stopColor='#9ba1aa' />
+          <stop offset='.94' stopColor='#858a93' />
+          <stop offset='1' stopColor='#686e75' />
+        </linearGradient>
         <linearGradient id={`${id}-finish`} x2='0' y2='1'>
           <stop stopColor='#252936' stopOpacity='.68' />
           <stop offset='.004' stopColor='#e0edf7' stopOpacity='.57' />
@@ -152,14 +133,7 @@ export function MonitorCase() {
           <stop offset='.69' stopColor='#090a0c' stopOpacity='.74' />
           <stop offset='1' stopColor='#000' stopOpacity='.89' />
         </linearGradient>
-        <filter
-          id={`${id}-grain`}
-          x='0'
-          y='0'
-          width='100%'
-          height='100%'
-          colorInterpolationFilters='sRGB'
-        >
+        <filter id={`${id}-grain`} {...filterBounds}>
           <feTurbulence
             type='fractalNoise'
             baseFrequency='.55'
@@ -186,10 +160,10 @@ export function MonitorCase() {
         <pattern id={`${id}-texture`} width='144' height='144' patternUnits='userSpaceOnUse'>
           <rect width='144' height='144' fill='#aaa' filter={paint('grain')} />
         </pattern>
-        <filter id={`${id}-rounding`} colorInterpolationFilters='sRGB'>
+        <filter id={`${id}-rounding`}>
           <feGaussianBlur stdDeviation='2.2' />
         </filter>
-        <filter id={`${id}-bevel`} colorInterpolationFilters='sRGB'>
+        <filter id={`${id}-bevel`}>
           <feGaussianBlur stdDeviation='.8' />
         </filter>
         <linearGradient id={`${id}-lip`} x1='1' x2='0'>
@@ -327,16 +301,11 @@ export function MonitorCase() {
         filter={paint('rounding')}
       />
       <rect x='470' y='978' width='290' height='26' rx='13' fill='#1b1d22' />
-      {keys.map((d) => (
-        <path
-          key={d}
-          d={d}
-          fill={paint('key')}
-          stroke={paint('button')}
-          strokeWidth='1.8'
-          strokeLinejoin='round'
-        />
-      ))}
+      <g fill={paint('key')} stroke={paint('button')} strokeWidth='1.8' strokeLinejoin='round'>
+        {keys.map((d) => (
+          <path key={d} d={d} />
+        ))}
+      </g>
       <rect x='473' y='980' width='284' height='22' rx='11' fill={paint('texture')} opacity='.06' />
       <rect x='863' y='980' width='55' height='23' rx='11.5' fill={paint('recess')} />
       <circle cx='930' cy='991' r='39' fill={paint('recess')} />

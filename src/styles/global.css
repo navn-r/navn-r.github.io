@@ -1,7 +1,14 @@
 html {
+  --vh: 1vh;
   background: #0c0d10 url('./grain.svg?inline');
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
+}
+
+@supports (height: 1svh) {
+  html {
+    --vh: 1svh;
+  }
 }
 
 body {
@@ -9,12 +16,14 @@ body {
 }
 
 main {
+  --monitor-width: max(38rem, 85 * var(--vh));
   display: grid;
-  grid-template-columns: min(92%, max(38rem, 85svh));
+  grid-template-columns: min(92%, var(--monitor-width));
   place-content: center;
   box-sizing: border-box;
-  min-height: 100svh;
-  padding-block: min(4svh, 5vw);
+  min-height: calc(100 * var(--vh));
+  padding-block: min(4 * var(--vh), 5vw);
+  overflow: hidden;
   overflow: clip;
   pointer-events: none;
   user-select: none;

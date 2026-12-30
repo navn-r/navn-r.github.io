@@ -8,13 +8,8 @@ const staticPage: Plugin = {
   name: 'static-page',
   enforce: 'post',
   transformIndexHtml() {
-    return [
-      {
-        tag: 'script',
-        attrs: { type: 'module', src: '/src/browser/development.tsx' },
-        injectTo: 'body',
-      },
-    ]
+    const attrs = { type: 'module', src: '/src/browser/development.tsx' }
+    return [{ tag: 'script', attrs, injectTo: 'body' }]
   },
   async generateBundle(_, bundle) {
     const css = Object.keys(bundle).find((file) => file.endsWith('.css'))
@@ -51,7 +46,7 @@ export default defineConfig(({ command }) => ({
     emitAssets: true,
     assetsInlineLimit: 0,
     cssCodeSplit: false,
-    cssMinify: true,
+    cssTarget: ['chrome88', 'firefox89', 'safari14.1'],
     minify: true,
     rolldownOptions: {
       input: ['src/main.tsx', 'src/browser/production.ts'],

@@ -44,11 +44,3 @@
   pointer-events: auto;
   user-select: text;
 }
-
-@media (pointer: coarse) and (width >= 49rem) {
-  .page {
-    text-shadow:
-      -0.2px 0 0.25px #0ff5,
-      0.2px 0 0.25px #f005;
-  }
-}

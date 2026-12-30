@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 48" preserveAspectRatio="none">
+  <defs>
+    <linearGradient id="gleam">
+      <stop stop-color="#ffffff" stop-opacity=".23"/>
+      <stop offset=".032" stop-color="#ffffff" stop-opacity=".9"/>
+      <stop offset=".08" stop-color="#def3ff" stop-opacity=".26"/>
+      <stop offset=".126" stop-color="#ffffff" stop-opacity=".92"/>
+      <stop offset=".23" stop-color="#ecf4fc" stop-opacity=".5"/>
+      <stop offset=".355" stop-color="#ffffff" stop-opacity=".18"/>
+      <stop offset=".448" stop-color="#ffffff" stop-opacity=".82"/>
+      <stop offset=".56" stop-color="#def1fc" stop-opacity=".37"/>
+      <stop offset=".74" stop-color="#ffffff" stop-opacity=".76"/>
+      <stop offset=".83" stop-color="#fff" stop-opacity=".13"/>
+      <stop offset=".921" stop-color="#ffffff" stop-opacity="1"/>
+      <stop offset=".979" stop-color="#f8fcff" stop-opacity=".38"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity=".92"/>
+    </linearGradient>
+    <linearGradient id="edge">
+      <stop stop-color="#30323b" stop-opacity=".87"/>
+      <stop offset=".06" stop-color="#485364" stop-opacity=".38"/>
+      <stop offset=".38" stop-color="#566274" stop-opacity=".48"/>
+      <stop offset=".61" stop-color="#393f50" stop-opacity=".34"/>
+      <stop offset=".85" stop-color="#646d7a" stop-opacity=".45"/>
+      <stop offset=".94" stop-color="#434951" stop-opacity=".72"/>
+      <stop offset="1" stop-color="#333b49" stop-opacity=".79"/>
+    </linearGradient>
+    <path id="arc" d="M-4 6C0 17 9 16 27 16C64 16 66 16 99 19S151 21 177 20S225 18.4 274 20.5S373 25.2 432 23.1C507 20.8 548 25 595 24.1C684 23.4 700 21.1 771 21.2C817 21.1 852 22.1 881 18.4C916 13.9 920 11.9 945 14.9C964 17.3 977 16.2 990 12.8Q1000 11 1005 1"/>
+  </defs>
+  <g fill="none">
+    <use href="#arc" stroke="#394555" stroke-width="16" opacity=".075" y="3"/>
+    <use href="#arc" stroke="#33465e" stroke-width="10" opacity=".16" y="2.3"/>
+    <use href="#arc" stroke="#e9f3ff" stroke-width="8.6" opacity=".52"/>
+    <use href="#arc" stroke="#556477" stroke-width="2.1" opacity=".29" y="-3.6"/>
+    <use href="#arc" stroke="url(#edge)" stroke-width="2.5" y="4.1"/>
+    <use href="#arc" stroke="#828890" stroke-width="1.4" opacity=".3" y="6"/>
+    <use href="#arc" stroke="url(#gleam)" stroke-width="3.7" y="1.1"/>
+    <use href="#arc" stroke="#fff" stroke-width="1.1" opacity=".53" y="0.6"/>
+    <path d="M0 9Q4 16 21 16.4L53 16.4M66 17Q78 18 98 19.8T142 21M392 24.4L439 23.6M884 18.7Q921 13 939 15.2T971 15.9M990 13Q1000 11 1002 6" stroke="#fff" stroke-width="1.9" opacity=".9"/>
+    <path d="M2 4Q-1 17 7 18M995 15Q999 14 999 3" stroke="#35414e" stroke-width="2.2" opacity=".48"/>
+  </g>
+</svg>

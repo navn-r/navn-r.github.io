@@ -1,6 +1,7 @@
 const width = 1230
 const height = 1238
 export const viewBox = `0 0 ${width} ${height}`
+export const filterBounds = { x: 0, y: 0, width: '100%', height: '100%' }
 export const glass = { x: 114, y: 114, width: 1002, height: 752, rx: 19 }
 export const lamp = { cx: 874, cy: 991, r: 6.2 }
 
@@ -32,8 +33,8 @@ const screenHeightMm = 234
 const rasterHeight = (screenHeightMm / caseHeightMm) * height
 
 export const rasterStyle = {
-  '--screen-width': `${(screenWidthMm / caseWidthMm) * 100}cqw`,
+  '--screen-width': `calc(${(screenWidthMm / caseWidthMm) * 100} * var(--unit))`,
   marginTop: percent(glass.y + (glass.height - rasterHeight) / 2, width),
-  '--tube': `${(rasterHeight / width) * 100}cqw`,
+  '--tube': `calc(${(rasterHeight / width) * 100} * var(--unit))`,
   '--rim-inset': (0.021 * width) / rasterHeight,
 }
