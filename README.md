@@ -4,6 +4,8 @@
 
 Navinn Ravindaran’s portfolio recreates a Windows XP desktop on a Compaq CRT monitor.
 
+[![The full desktop on the CRT and the paper that extends from the glass in a narrow window](https://navn.me/preview.png)](https://navn.me/)
+
 ## Local development
 
 Install Bun and Node.js 22.12 or newer. Then run these commands.
@@ -56,6 +58,11 @@ The clock shows 10:16 PM when you disable JavaScript.
 At viewport widths of 49rem or more, browsers that support CSS style queries skip the paper and ink images when the desktop fits inside the glass.
 At smaller widths, the browser requests both images before the CRT starts so that the texture is ready when the paper appears.
 
-GitHub Actions builds and deploys the site to GitHub Pages after a push to `main`.
+After a push to `main`, GitHub Actions builds the site and captures both layouts in Chromium.
+GitHub Pages publishes `preview.png` with the site. This README links to that image.
+
+To reproduce the image locally, run `bun run preview:png` after `bun run build`.
+The script uses Google Chrome on macOS. On other systems, install the browser first with
+`bunx playwright install --with-deps --only-shell chromium`.
 
 See the [license](LICENSE) and [Windows XP asset credits](public/windows-xp-notice.txt).

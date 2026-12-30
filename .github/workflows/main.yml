@@ -47,6 +47,11 @@ jobs:
       - name: Build
         run: bun run build
 
+      - name: Capture the README preview
+        run: |
+          bunx playwright install --with-deps --only-shell chromium
+          bun run preview:png
+
       - name: Setup Pages
         uses: actions/configure-pages@v6
 
